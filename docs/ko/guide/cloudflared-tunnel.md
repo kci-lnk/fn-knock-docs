@@ -3,7 +3,7 @@ lang: ko-KR
 title: "cloudflared 기반 Cloudflare Tunnel"
 sourceLocale: zh-CN
 translationStatus: translated
-translationSourceHash: 499de7529083adccb4d0fb417e7eea83cd0468e1d6da1dd6e557caa8e2d7a6dc
+translationSourceHash: 1605d32ae2275188c291fb2122087b5df9868e7ea0e0225ba6c98289c79083d1
 ---
 
 # cloudflared 기반 Cloudflare Tunnel
@@ -161,7 +161,9 @@ IP 등록 기관 또는 GeoIP에 “미국”이라고 표시되어도 요청이
 
 고급 사용자는 `수동 Tunnel Token`을 펼쳐 Cloudflare에서 받은 Tunnel Token과 전송 프로토콜을 설정할 수 있습니다. `자동`은 QUIC를 먼저 시도하고 실패하면 HTTP/2로 전환합니다. UDP `7844`가 확실히 차단된 경우에만 HTTP/2로 고정합니다.
 
-수동 모드는 Tunnel, DNS, Ingress를 만들지 않으므로 Cloudflare에서 Public Hostname을 설정합니다. HTTP Service URL에는 화면에 표시되는 전용 오리진을 사용합니다. 일반 배포는 `http://127.0.0.1:17999`, FPK Lite는 `http://127.0.0.1:18999`이며 cloudflared와 게이트웨이가 같은 호스트에 있는 경우입니다. 일반 포트 `7999`를 가리키던 설정은 변경합니다. 일반 게이트웨이는 `CF-Connecting-IP`를 신뢰하지 않습니다. 전용 엔드포인트는 해당 헤더에 유효한 IP 하나만 있어야 하며 그렇지 않으면 HTTP 400을 반환합니다. XFF나 로컬 주소로 대체하지 않으며 다른 출처에 공개 포워딩하지 않습니다. 직접 관리하는 프로세스와 Windows의 설치, Token, 로그와 수명 주기는 계속 별도로 관리합니다.
+수동 모드는 Tunnel, DNS, Ingress를 만들지 않으므로 Cloudflare에서 Public Hostname을 설정합니다. HTTP Service URL에는 화면에 표시되는 전용 오리진을 사용합니다. 일반 배포는 `http://127.0.0.1:17999`, FPK Lite는 `http://127.0.0.1:18999`이며 cloudflared와 게이트웨이가 같은 호스트에 있는 경우입니다. 일반 포트 `7999`를 가리키던 설정은 변경합니다. 일반 게이트웨이는 `CF-Connecting-IP`를 신뢰하지 않습니다. 전용 엔드포인트는 해당 헤더에 유효한 IP 하나만 있어야 하며 그렇지 않으면 HTTP 400을 반환합니다. XFF나 로컬 주소로 대체하지 않으며 다른 출처에 공개 포워딩하지 않습니다. 직접 관리하는 프로세스와 Windows의 설치, Token, 로그와 수명 주기는 계속 별도로 관리합니다. Docker 브리지 모드에서 이 루프백 주소를 사용하려면 cloudflared가 게이트웨이 컨테이너의 네트워크 네임스페이스를 공유해야 합니다.
+
+Docker에서 호스트 네트워크를 사용하며 FPK와 같은 장비에서 실행한다면 관리, 인증, 백엔드 및 프록시 포트를 각각 다르게 설정하세요. Docker가 이미 `17999`를 사용하면 fnOS 앱 센터의 FPK 설정에서 Cloudflare Tunnel 원본 포트를 비어 있는 `27999` 등으로 바꾼 뒤 FPK를 시작하세요. 기존 Docker 터널은 원래 주소를 계속 사용할 수 있습니다. 포트를 바꾼 뒤 수동 터널은 Cloudflare의 HTTP Service URL을 터널 화면에 표시되는 주소(예: `http://127.0.0.1:27999`)로 변경하세요. 관리형 터널은 설정을 다시 미리 보고 적용하세요.
 
 ## 연결 해제 및 정리
 

@@ -3,7 +3,7 @@ lang: ko-KR
 title: "Docker Compose로 배포"
 sourceLocale: zh-CN
 translationStatus: translated
-translationSourceHash: 04059e2be511cb497765b5a2ddb3cea0a2d56c77c942698fce2d958480940abf
+translationSourceHash: 428995ecb9fcb24fdec3d9bb432de66cf1ce0fd8337b8ee3f2153b253476ba96
 ---
 
 # Docker Compose로 배포
@@ -71,10 +71,15 @@ docker pull hub.fnknock.cn/kcilnk/fn-knock:latest
 | --- | --- | --- |
 | `FN_KNOCK_IMAGE` | `hub.fnknock.cn/kcilnk/fn-knock:latest` | 기본적으로 `latest` 사용. 필요하면 Docker Hub 이미지 또는 고정 버전 태그로 변경 |
 | `ADMIN_VIEW_PORT` / `GO_REPROXY_PORT` | `7991` / `7999` | 관리 패널과 공개 게이트웨이의 호스트 포트 |
+| `FN_KNOCK_CLOUDFLARE_INGRESS_PORT` | `17999` | Cloudflare Tunnel 로컬 원본 포트 |
 | `FN_KNOCK_DOCKER_IPV4_SUBNET` | `172.30.0.0/16` | 브리지 모드 전용. 충돌하면 다른 사설 CIDR로 변경 |
 | `FN_KNOCK_DOCKER_IPV6_SUBNET` | `fd42:fb33:7f7a:100::/64` | 브리지 모드 전용. Docker bridge IPv6 ULA `/64` |
 | `DOCKER_ADMIN_TRUSTED_PROXY_CIDRS` | 비움 | `7991`이 신뢰할 수 있는 리버스 프록시 뒤에 있을 때만 프록시 송신 IP 또는 CIDR 설정 |
 | `DOCKER_DISCOVER_LAN_IP` | 비움 | 타사 리버스 프록시가 호스트 LAN 주소를 자동 감지하지 못할 때만 설정 |
+
+Docker에서 호스트 네트워크를 사용하며 FPK와 같은 장비에서 실행한다면 관리, 인증, 백엔드 및 프록시 포트를 각각 다르게 설정하세요. Docker가 이미 `17999`를 사용하면 fnOS 앱 센터의 FPK 설정에서 Cloudflare Tunnel 원본 포트를 비어 있는 `27999` 등으로 바꾼 뒤 FPK를 시작하세요. 기존 Docker 터널은 원래 주소를 계속 사용할 수 있습니다.
+
+Docker 쪽을 변경하려면 `.env`에 `FN_KNOCK_CLOUDFLARE_INGRESS_PORT=27999`를 설정하세요. 기존 Compose 파일의 `environment`에도 예제와 같이 같은 변수를 추가한 뒤 `docker compose up -d`로 컨테이너를 다시 만드세요. 포트를 바꾼 뒤 수동 터널은 Cloudflare의 HTTP Service URL을 터널 화면에 표시되는 주소(예: `http://127.0.0.1:27999`)로 변경하세요. 관리형 터널은 설정을 다시 미리 보고 적용하세요.
 
 ### 04 `docker-compose.yml` 만들기
 
@@ -126,6 +131,7 @@ docker compose logs -f fn-knock
 | `7998` | Rust 백엔드 | 호스트 loopback / 내부 | 일반적으로 기본값 유지 |
 | `7997` | 인증 프런트엔드 | 호스트 loopback / 내부 | 일반적으로 기본값 유지 |
 | `7996` | Go 게이트웨이 관리 | 호스트 loopback / 내부 | 일반적으로 기본값 유지 |
+| `17999` | Cloudflare Tunnel 로컬 원본 포트 | `127.0.0.1` | 같은 네트워크 네임스페이스의 cloudflared가 사용하는 127.0.0.1 전용 포트입니다. |
 
 1. `http://<호스트IP>:7991`을 열고 Docker 관리 패널 비밀번호를 설정한 뒤 로그인합니다.
 2. 관리 패널에서 리버스 프록시, 서브도메인, 인증서, 인증을 설정합니다.

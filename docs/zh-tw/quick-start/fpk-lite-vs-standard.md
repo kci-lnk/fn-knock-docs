@@ -3,7 +3,7 @@ lang: zh-TW
 title: "fnOS 應用程式商店 Lite 與官網標準 FPK"
 sourceLocale: zh-CN
 translationStatus: translated
-translationSourceHash: a6f6ac360433f1a35d62d48dedde52243ef0b7d7121de043ce629698dfcd54e1
+translationSourceHash: fd7b523773ae27d3f660edcaece204f100343fc0fc1f45c6b900e579a5ca5fa3
 ---
 
 <!-- i18n-source-locale: zh-CN; locale routes and page title are maintained independently. -->
@@ -89,6 +89,7 @@ Lite 無法直接綁定需要 Root 權限的主機 `80` 連接埠，因此沒有
 | --- | --- | --- |
 | 執行帳號 | 獨立的非 Root 套件帳號 `fn-knock-lite` | Root |
 | 預設連接埠 | `8998 / 8997 / 8996 / 8999` | `7998 / 7997 / 7996 / 7999` |
+| Cloudflare Tunnel 本機回源連接埠 | `18999` | `17999` |
 | 安裝精靈可用連接埠 | `1024`～`65535` | `1`～`65535` |
 | 更新方式 | 應用程式商店或手動安裝新套件 | 支援從管理後台進行應用程式內更新 |
 | 早期 Redis 資料移轉 | 不提供 | 支援從早期 Redis 版本移轉 |

@@ -3,7 +3,7 @@ lang: ja-JP
 title: "cloudflared による Cloudflare Tunnel"
 sourceLocale: zh-CN
 translationStatus: translated
-translationSourceHash: 499de7529083adccb4d0fb417e7eea83cd0468e1d6da1dd6e557caa8e2d7a6dc
+translationSourceHash: 1605d32ae2275188c291fb2122087b5df9868e7ea0e0225ba6c98289c79083d1
 ---
 
 <!-- i18n-source-locale: zh-CN; locale routes and page title are maintained independently. -->
@@ -163,7 +163,9 @@ IP レジストリや GeoIP に「米国」と表示されても、通信が米�
 
 上級者は `手動 Tunnel Token` を展開し、Cloudflare で取得した Tunnel Token と転送プロトコルを設定できます。`自動`は QUIC を先に試し、失敗すると HTTP/2 へ戻ります。UDP `7844` が明確にブロックされている場合だけ HTTP/2 に固定してください。
 
-手動モードは Tunnel、DNS、Ingress を作成しないため、Cloudflare で Public Hostname を設定します。HTTP Service URL には画面の専用オリジンを指定します。通常は `http://127.0.0.1:17999`、FPK Lite は `http://127.0.0.1:18999` で、cloudflared とゲートウェイが同じホストにある場合の設定です。通常ポート `7999` を向く設定は変更してください。通常の入口は `CF-Connecting-IP` を信頼しません。専用入口はこのヘッダーに有効な IP が 1 つだけあることを要求し、不正なら HTTP 400 を返します。XFF やローカルアドレスにはフォールバックしません。他の送信元向けに公開転送しないでください。独自プロセスと Windows のインストール、Token、ログ、起動管理は引き続き手動で行います。
+手動モードは Tunnel、DNS、Ingress を作成しないため、Cloudflare で Public Hostname を設定します。HTTP Service URL には画面の専用オリジンを指定します。通常は `http://127.0.0.1:17999`、FPK Lite は `http://127.0.0.1:18999` で、cloudflared とゲートウェイが同じホストにある場合の設定です。通常ポート `7999` を向く設定は変更してください。通常の入口は `CF-Connecting-IP` を信頼しません。専用入口はこのヘッダーに有効な IP が 1 つだけあることを要求し、不正なら HTTP 400 を返します。XFF やローカルアドレスにはフォールバックしません。他の送信元向けに公開転送しないでください。独自プロセスと Windows のインストール、Token、ログ、起動管理は引き続き手動で行います。Docker のブリッジモードでこのループバックアドレスを使うには、cloudflared がゲートウェイコンテナのネットワーク名前空間を共有する必要があります。
+
+Docker のホストネットワークと FPK を同じマシンで使う場合は、管理、認証、バックエンド、プロキシの各ポートを分けてください。Docker がすでに `17999` を使用している場合は、fnOS アプリセンターの FPK 設定で Cloudflare Tunnel のオリジンポートを空いている `27999` などに変更して起動します。既存の Docker トンネルは元のアドレスを使用できます。ポート変更後、手動トンネルは Cloudflare の HTTP Service URL をトンネル画面に表示されるアドレス（例：`http://127.0.0.1:27999`）に変更します。管理対象のトンネルは設定を再度プレビューして適用してください。
 
 ## 切断とクリーンアップ
 

@@ -3,7 +3,7 @@ lang: ja-JP
 title: "fnOS アプリストア Lite と標準 FPK の違い"
 sourceLocale: zh-CN
 translationStatus: translated
-translationSourceHash: a6f6ac360433f1a35d62d48dedde52243ef0b7d7121de043ce629698dfcd54e1
+translationSourceHash: fd7b523773ae27d3f660edcaece204f100343fc0fc1f45c6b900e579a5ca5fa3
 ---
 
 <!-- i18n-source-locale: zh-CN; locale routes and page title are maintained independently. -->
@@ -89,6 +89,7 @@ ISP が `80` を遮断している場合、標準 FPK でも公開ポート `80`
 | --- | --- | --- |
 | 実行アカウント | 専用の非 root パッケージアカウント `fn-knock-lite` | root |
 | デフォルトポート | `8998 / 8997 / 8996 / 8999` | `7998 / 7997 / 7996 / 7999` |
+| Cloudflare Tunnel のローカルオリジンポート | `18999` | `17999` |
 | セットアップウィザードで指定できるポート | `1024`～`65535` | `1`～`65535` |
 | 更新方法 | アプリストアまたはパッケージの手動インストール | 管理画面からのアプリ内更新に対応 |
 | 初期 Redis 版からの移行 | 非対応 | 初期の Redis ベース版から移行可能 |

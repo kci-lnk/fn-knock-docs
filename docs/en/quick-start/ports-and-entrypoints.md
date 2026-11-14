@@ -3,7 +3,7 @@ lang: en-US
 title: "Ports, Endpoints, and URL Paths"
 sourceLocale: zh-CN
 translationStatus: translated
-translationSourceHash: a3dd053ab9db2b2f8b062f4ea15e11fbb3e583821c3909f51aa4007cbbd413ba
+translationSourceHash: 764b25a607006be4fc14b3f2583347904d378c4a60737cb66246a2a0ac26fde0
 ---
 
 <!-- i18n-source-locale: zh-CN; locale routes and page title are maintained independently. -->
@@ -22,6 +22,7 @@ Ports `7998`, `7997`, and `7996` are internal component ports and must not be ex
 | `7998` | Admin backend | Target of the native fnOS FPK's desktop CGI proxy; also used internally by Docker |
 | `7997` | Authentication service | Handles sign-in, sign-out, Passkeys, and bot challenges |
 | `7996` | Gateway management port | Internal communication between the admin backend and Go gateway |
+| `17999` (FPK Lite: `18999`) | Cloudflare Tunnel origin port | Listens on 127.0.0.1 for cloudflared in the same network namespace. |
 | `7999` | Gateway endpoint | Accepts web application traffic and applies authentication and routing |
 
 Ports can be changed during installation. When troubleshooting, use the deployed configuration and the endpoint shown in the admin interface rather than assuming that every installation uses the defaults.

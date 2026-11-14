@@ -3,7 +3,7 @@ lang: en-US
 title: "Dashboard and System Updates"
 sourceLocale: zh-CN
 translationStatus: translated
-translationSourceHash: 93454c050fe00c4ebed1bdd9ffae1d7f723ea9e8eb71aff8fccd14513d97dbe2
+translationSourceHash: 4eef83ae7f9aa22bdd30c96a9371a8e66a69236a20b960508167d3020643027d
 ---
 
 <!-- i18n-source-locale: zh-CN; locale routes and page title are maintained independently. -->
@@ -67,6 +67,8 @@ Do not try to install an FPK from the update page on Docker, OpenWrt, or Synolog
 ## Update a Native fnOS FPK
 
 Check for a new version under `System settings → Update`. When an update is available, the page downloads the FPK for the device architecture, verifies the file, and then installs it through fnOS App Center before restarting the app. The page shows progress during download, verification, and installation; do not close it during the installation stage.
+
+An in-app update of the standard FPK preserves the Cloudflare origin port. Older installations that never configured it keep `17999`. If a previous update stopped after uninstalling the app and App Center shows it as uninstalled, keep the application data and manually install the latest stable standard FPK for your device architecture. Then check the ports and gateway status.
 
 The admin console and gateway are briefly unavailable during the update. The page waits until the new backend reports that it is ready, then loads the new frontend through a cache-isolated URL. If the browser still requests an old JavaScript chunk that has been replaced, the console performs at most one guarded automatic refresh, avoiding both a blank page and a reload loop. Only if that automatic recovery fails does it ask you to reload manually. If automatic reconnection times out, the installation has not necessarily failed; reopen the app from the fnOS desktop and inspect its runtime state.
 

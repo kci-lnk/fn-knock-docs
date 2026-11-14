@@ -3,7 +3,7 @@ lang: en-US
 title: "fnOS App Store Lite vs. the Standard FPK"
 sourceLocale: zh-CN
 translationStatus: translated
-translationSourceHash: a6f6ac360433f1a35d62d48dedde52243ef0b7d7121de043ce629698dfcd54e1
+translationSourceHash: fd7b523773ae27d3f660edcaece204f100343fc0fc1f45c6b900e579a5ca5fa3
 ---
 
 <!-- i18n-source-locale: zh-CN; locale routes and page title are maintained independently. -->
@@ -89,6 +89,7 @@ See [TLS Certificates and HTTPS](/en/guide/ssl) for the complete certificate and
 | --- | --- | --- |
 | Runtime account | Dedicated non-root `fn-knock-lite` package account | Root |
 | Default ports | `8998 / 8997 / 8996 / 8999` | `7998 / 7997 / 7996 / 7999` |
+| Cloudflare Tunnel origin port | `18999` | `17999` |
 | Ports accepted by the setup wizard | `1024`–`65535` | `1`–`65535` |
 | Update method | App Store or manual package installation | Supports in-app updates from the admin panel |
 | Legacy Redis migration | Not provided | Supports migration from early Redis-based releases |

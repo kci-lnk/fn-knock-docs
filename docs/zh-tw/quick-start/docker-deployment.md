@@ -3,7 +3,7 @@ lang: zh-TW
 title: "Docker Compose 部署"
 sourceLocale: zh-CN
 translationStatus: translated
-translationSourceHash: 04059e2be511cb497765b5a2ddb3cea0a2d56c77c942698fce2d958480940abf
+translationSourceHash: 428995ecb9fcb24fdec3d9bb432de66cf1ce0fd8337b8ee3f2153b253476ba96
 ---
 
 # Docker Compose 部署
@@ -71,10 +71,15 @@ docker pull hub.fnknock.cn/kcilnk/fn-knock:latest
 | --- | --- | --- |
 | `FN_KNOCK_IMAGE` | `hub.fnknock.cn/kcilnk/fn-knock:latest` | 預設跟隨 `latest`；可改為 Docker Hub 位址或固定版本標籤 |
 | `ADMIN_VIEW_PORT` / `GO_REPROXY_PORT` | `7991` / `7999` | 管理面板與閘道入口的主機連接埠 |
+| `FN_KNOCK_CLOUDFLARE_INGRESS_PORT` | `17999` | Cloudflare Tunnel 本機回源連接埠 |
 | `FN_KNOCK_DOCKER_IPV4_SUBNET` | `172.30.0.0/16` | 僅橋接網路使用；衝突時改用其他私有 CIDR |
 | `FN_KNOCK_DOCKER_IPV6_SUBNET` | `fd42:fb33:7f7a:100::/64` | 僅橋接網路使用；Docker bridge 的 IPv6 ULA `/64` |
 | `DOCKER_ADMIN_TRUSTED_PROXY_CIDRS` | 留空 | 僅當 `7991` 位於可信反向代理後時，填寫代理出口 IP 或 CIDR |
 | `DOCKER_DISCOVER_LAN_IP` | 留空 | 僅在第三方反代無法自動識別主機區域網路位址時填寫 |
+
+Docker 使用 HOST 網路與 FPK 共用主機時，請先錯開管理、驗證、後端與 Proxy 連接埠。若 Docker 已使用 `17999`，可在 fnOS 應用程式中心的 FPK 設定中將 Cloudflare Tunnel 本機回源連接埠改為可用的 `27999` 再啟動。既有 Docker Tunnel 可繼續使用原位址。
+
+若要調整 Docker，請在 `.env` 設定 `FN_KNOCK_CLOUDFLARE_INGRESS_PORT=27999`，並確認舊 Compose 檔的 `environment` 包含下方範例的同名設定。執行 `docker compose up -d` 重建容器。修改連接埠後，請將手動 Tunnel 的 Cloudflare HTTP Service URL 改為穿透頁面顯示的位址，例如 `http://127.0.0.1:27999`。託管 Tunnel 請重新預覽並套用設定。
 
 ### 04 建立 `docker-compose.yml`
 
@@ -126,6 +131,7 @@ docker compose logs -f fn-knock
 | `7998` | Rust 後端 | 主機 Loopback / 內部 | 通常維持預設值 |
 | `7997` | 驗證前端 | 主機 Loopback / 內部 | 通常維持預設值 |
 | `7996` | Go 閘道管理 | 主機 Loopback / 內部 | 通常維持預設值 |
+| `17999` | Cloudflare Tunnel 本機回源連接埠 | `127.0.0.1` | 僅監聽 127.0.0.1，供同一網路命名空間中的 cloudflared 使用。 |
 
 1. 開啟 `http://<主機IP>:7991`，設定 Docker 管理面板密碼並登入。
 2. 在管理後台完成反向代理、子網域、憑證和驗證設定。

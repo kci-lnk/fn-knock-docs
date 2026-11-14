@@ -63,10 +63,15 @@ docker pull hub.fnknock.cn/kcilnk/fn-knock:latest
 | --- | --- | --- |
 | `FN_KNOCK_IMAGE` | `hub.fnknock.cn/kcilnk/fn-knock:latest` | 默认跟随 `latest`；可改为 Docker Hub 地址或固定版本标签 |
 | `ADMIN_VIEW_PORT` / `GO_REPROXY_PORT` | `7991` / `7999` | 管理面板和网关入口的宿主机端口 |
+| `FN_KNOCK_CLOUDFLARE_INGRESS_PORT` | `17999` | Cloudflare Tunnel 本地回源端口 |
 | `FN_KNOCK_DOCKER_IPV4_SUBNET` | `172.30.0.0/16` | 仅桥接网络使用；冲突时改为其他私网 CIDR |
 | `FN_KNOCK_DOCKER_IPV6_SUBNET` | `fd42:fb33:7f7a:100::/64` | 仅桥接网络使用；Docker bridge 的 IPv6 ULA `/64` |
 | `DOCKER_ADMIN_TRUSTED_PROXY_CIDRS` | 留空 | 仅当 `7991` 位于可信反向代理后时，填写代理出口 IP 或 CIDR |
 | `DOCKER_DISCOVER_LAN_IP` | 留空 | 仅在第三方反代无法自动识别宿主机局域网地址时填写 |
+
+Docker 使用 HOST 网络与 FPK 同机时，先错开管理、认证、后端和代理端口。如果 Docker 已使用 `17999`，可在 fnOS 应用中心打开 FPK 设置，将「Cloudflare Tunnel 本地回源端口」设为空闲的 `27999` 后启动。已有 Docker 隧道可继续使用原地址。
+
+如果调整 Docker 实例，在 `.env` 设置 `FN_KNOCK_CLOUDFLARE_INGRESS_PORT=27999`，并确认旧 Compose 文件的 `environment` 包含下方示例的同名配置。运行 `docker compose up -d` 重建容器。修改端口后，手工隧道需将 Cloudflare 的 HTTP Service URL 改为穿透页面显示的地址，例如 `http://127.0.0.1:27999`。托管隧道请重新预览并应用配置。
 
 ### 04 创建 `docker-compose.yml`
 
@@ -118,6 +123,7 @@ docker compose logs -f fn-knock
 | `7998` | Rust 后端 | 宿主机回环 / 内部 | 通常保持默认值 |
 | `7997` | 认证前端 | 宿主机回环 / 内部 | 通常保持默认值 |
 | `7996` | Go 网关管理 | 宿主机回环 / 内部 | 通常保持默认值 |
+| `17999` | Cloudflare Tunnel 本地回源端口 | `127.0.0.1` | 仅监听 127.0.0.1，供同一网络命名空间中的 cloudflared 使用。 |
 
 1. 打开 `http://<宿主机IP>:7991`，设置 Docker 管理面板密码并登录。
 2. 在管理后台完成反向代理、子域名、证书和鉴权配置。

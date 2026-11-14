@@ -3,7 +3,7 @@ lang: ko-KR
 title: "포트, 엔드포인트 및 URL 경로"
 sourceLocale: zh-CN
 translationStatus: translated
-translationSourceHash: a3dd053ab9db2b2f8b062f4ea15e11fbb3e583821c3909f51aa4007cbbd413ba
+translationSourceHash: 764b25a607006be4fc14b3f2583347904d378c4a60737cb66246a2a0ac26fde0
 ---
 
 # 포트, 엔드포인트 및 URL 경로
@@ -20,6 +20,7 @@ translationSourceHash: a3dd053ab9db2b2f8b062f4ea15e11fbb3e583821c3909f51aa4007cb
 | `7998` | 관리 백엔드 | fnOS 네이티브 FPK의 바탕화면 CGI가 이 포트로 프록시하며 Docker도 내부에서 사용 |
 | `7997` | 인증 서비스 | 로그인, 로그아웃, 패스키, 사람 확인 처리 |
 | `7996` | 게이트웨이 관리 포트 | 관리 백엔드와 Go 게이트웨이 사이의 내부 통신 |
+| `17999` (FPK Lite: `18999`) | Cloudflare Tunnel 로컬 원본 포트 | 같은 네트워크 네임스페이스의 cloudflared가 사용하는 127.0.0.1 전용 포트입니다. |
 | `7999` | 게이트웨이 엔드포인트 | 웹 서비스 트래픽을 받고 인증과 라우팅 수행 |
 
 포트는 설치할 때 변경할 수 있습니다. 문제를 해결할 때는 모든 설치가 기본값을 쓴다고 가정하지 말고, 실제 배포 설정과 관리 패널에 표시된 접속 주소를 기준으로 확인합니다.

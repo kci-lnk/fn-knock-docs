@@ -3,7 +3,7 @@ lang: en-US
 title: "Deploy with Docker Compose"
 sourceLocale: zh-CN
 translationStatus: translated
-translationSourceHash: 04059e2be511cb497765b5a2ddb3cea0a2d56c77c942698fce2d958480940abf
+translationSourceHash: 428995ecb9fcb24fdec3d9bb432de66cf1ce0fd8337b8ee3f2153b253476ba96
 ---
 
 <!-- i18n-source-locale: zh-CN; locale routes and page title are maintained independently. -->
@@ -73,10 +73,15 @@ Key settings:
 | --- | --- | --- |
 | `FN_KNOCK_IMAGE` | `hub.fnknock.cn/kcilnk/fn-knock:latest` | Follows `latest` by default; use the Docker Hub image or a fixed version tag when needed |
 | `ADMIN_VIEW_PORT` / `GO_REPROXY_PORT` | `7991` / `7999` | Host ports for the admin panel and public gateway |
+| `FN_KNOCK_CLOUDFLARE_INGRESS_PORT` | `17999` | Cloudflare Tunnel origin port |
 | `FN_KNOCK_DOCKER_IPV4_SUBNET` | `172.30.0.0/16` | Bridge mode only; change to another private CIDR if it conflicts |
 | `FN_KNOCK_DOCKER_IPV6_SUBNET` | `fd42:fb33:7f7a:100::/64` | Bridge mode only; IPv6 ULA `/64` for the Docker bridge |
 | `DOCKER_ADMIN_TRUSTED_PROXY_CIDRS` | Empty | Set a proxy egress IP or CIDR only when `7991` is behind a trusted reverse proxy |
 | `DOCKER_DISCOVER_LAN_IP` | Empty | Set only when a third-party reverse proxy cannot detect the host LAN address automatically |
+
+When Docker uses host networking alongside an FPK, assign separate admin, auth, backend and proxy ports. If Docker already uses `17999`, open the FPK settings in fnOS App Center, set the Cloudflare Tunnel origin port to a free port such as `27999`, then start the FPK. The existing Docker tunnel can keep its origin.
+
+To change Docker instead, set `FN_KNOCK_CLOUDFLARE_INGRESS_PORT=27999` in `.env`. For older Compose files, add the matching entry under `environment` as shown in the example. Run `docker compose up -d` to recreate the container. After changing the port, update the HTTP Service URL for a manual tunnel in Cloudflare to the address shown on the tunnel page, for example `http://127.0.0.1:27999`. For a managed tunnel, preview and apply the configuration again.
 
 ### 04 Create `docker-compose.yml`
 
@@ -128,6 +133,7 @@ The default host mode uses the host network namespace directly. The admin panel 
 | `7998` | Rust backend | Host loopback / internal | Normally leave unchanged |
 | `7997` | Authentication frontend | Host loopback / internal | Normally leave unchanged |
 | `7996` | Go gateway administration | Host loopback / internal | Normally leave unchanged |
+| `17999` | Cloudflare Tunnel origin port | `127.0.0.1` | Listens on 127.0.0.1 for cloudflared in the same network namespace. |
 
 1. Open `http://<host-ip>:7991`, set the Docker admin-panel password, and sign in.
 2. Configure reverse proxies, subdomains, certificates, and authentication in the admin panel.

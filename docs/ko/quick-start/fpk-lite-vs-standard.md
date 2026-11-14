@@ -3,7 +3,7 @@ lang: ko-KR
 title: "fnOS 앱 스토어 Lite와 표준 FPK 비교"
 sourceLocale: zh-CN
 translationStatus: translated
-translationSourceHash: a6f6ac360433f1a35d62d48dedde52243ef0b7d7121de043ce629698dfcd54e1
+translationSourceHash: fd7b523773ae27d3f660edcaece204f100343fc0fc1f45c6b900e579a5ca5fa3
 ---
 
 <!-- i18n-source-locale: zh-CN; locale routes and page title are maintained independently. -->
@@ -89,6 +89,7 @@ ISP가 `80`을 차단하면 표준 FPK를 사용해도 공인 포트 `80`을 통
 | --- | --- | --- |
 | 실행 계정 | 전용 비 root 패키지 계정 `fn-knock-lite` | root |
 | 기본 포트 | `8998 / 8997 / 8996 / 8999` | `7998 / 7997 / 7996 / 7999` |
+| Cloudflare Tunnel 로컬 원본 포트 | `18999` | `17999` |
 | 설치 마법사에서 사용할 수 있는 포트 | `1024`～`65535` | `1`～`65535` |
 | 업데이트 방식 | 앱 스토어 또는 수동 패키지 설치 | 관리 패널에서 앱 내 업데이트 지원 |
 | 초기 Redis 데이터 마이그레이션 | 미지원 | 초기 Redis 기반 버전에서 마이그레이션 지원 |

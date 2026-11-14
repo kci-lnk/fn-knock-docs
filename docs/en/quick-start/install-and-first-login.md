@@ -3,7 +3,7 @@ lang: en-US
 title: "Install and Set Up the Native fnOS FPK"
 sourceLocale: zh-CN
 translationStatus: translated
-translationSourceHash: 7daa6e5f701423bb9f3a558996a6d48745d84201170a1129cf62d164fa0e5617
+translationSourceHash: 599bbdfd42ea192ef22cb4bf4649bf75ff57bbdd8ef7ae7336eb2e2130abf1ef
 ---
 
 <!-- i18n-source-locale: zh-CN; locale routes and page title are maintained independently. -->
@@ -25,7 +25,7 @@ Use the official direct-download link for your fnOS device architecture. Native 
 >
 > The standard fnOS FPK from the official website is the most feature-complete fn-knock edition. If the installed app is named `Knock Lite`, it is a native non-root package, not a Docker edition. It supports reverse proxying, authentication, DDNS, certificates, WAF, built-in tunnels, monitoring, and the remote-SSH Web Terminal, but not Direct mode and host-firewall management, network optimization, fnOS certificate-store sync, FN Connect WAF ingress, or in-app updates. Lite still supports certificates and HTTPS; the missing “automatic HTTPS” capability is a standard-port public-ingress helper used when public TCP `80 / 443` are reachable. To migrate, export a `.knock` backup from Lite and stop or uninstall Lite before installing the standard FPK for your architecture and importing the archive. Do not run both editions at the same time, because their ports may conflict. See [fnOS App Store Lite vs. the Standard FPK](/en/quick-start/fpk-lite-vs-standard) for the full comparison.
 
-Do not install the ARM64 package on a 32-bit ARM device, and do not try to install a package intended for another deployment method as a native FPK. The setup wizard asks for four ports. Keep the defaults unless they conflict with another service. Every value must be between `1` and `65535`, and the four values must be unique.
+Do not install the ARM64 package on a 32-bit ARM device, and do not try to install a package intended for another deployment method as a native FPK. The setup wizard lists the ports below. Keep the defaults unless they conflict with another service. Every value must be between `1` and `65535`, and all port numbers must be unique.
 
 | Default port | Wizard field | Purpose |
 | --- | --- | --- |
@@ -33,10 +33,11 @@ Do not install the ARM64 package on a 32-bit ARM device, and do not try to insta
 | `7997` | Authentication port | Authentication pages for sign-in, sign-out, Passkeys, and related flows |
 | `7996` | Go admin port | Internal gRPC channel between the gateway and admin backend |
 | `7999` | Go proxy port | Gateway endpoint through which external service traffic normally enters |
+| `17999` | Cloudflare Tunnel origin port | Listens on 127.0.0.1 for cloudflared in the same network namespace. |
 
 Do not forward `7998`, `7997`, or `7996` as public endpoints. To publish services, expose only the gateway port and its domain names. The exact ingress setup depends on the run mode you choose.
 
-Lite defaults to ports `8998 / 8997 / 8996 / 8999`, and its setup wizard accepts only `1024`–`65535`. The remaining steps and default `799x` ports on this page describe the standard FPK from the official website. Confirm the app name before troubleshooting against either port set.
+Lite defaults to ports `8998 / 8997 / 8996 / 8999 / 18999`, and its setup wizard accepts only `1024`–`65535`. The remaining steps and default `799x` ports on this page describe the standard FPK from the official website. Confirm the app name before troubleshooting against either port set.
 
 ## Get the standard FPK through Moo
 
@@ -51,7 +52,7 @@ This source provides the stable, full standard FPK with download URLs, SHA-256, 
 ## Install on fnOS
 
 1. Open App Center in fnOS, choose manual installation, and select the `.fpk` file you downloaded.
-2. Confirm the four ports in the port configuration step. Change them only if they conflict with an existing service.
+2. Confirm the configured ports in the port configuration step. Change them only if they conflict with an existing service.
 3. Finish the installation and wait for the app status to show that it is running.
 4. Return to the fnOS desktop and open the `Knock` icon.
 
@@ -97,7 +98,7 @@ Opening the desktop icon from your LAN proves only that the app is running. It d
 
 ### The desktop app cannot connect to the backend
 
-First confirm in App Center that `Knock` is running, then check whether any of the four ports conflict with another app. After changing a port, wait for the app to finish restarting. If it still fails, inspect the app logs for startup errors.
+First confirm in App Center that `Knock` is running, then check whether any of the configured ports conflict with another app. After changing a port, wait for the app to finish restarting. If it still fails, inspect the app logs for startup errors.
 
 ### The admin interface works, but external access fails
 

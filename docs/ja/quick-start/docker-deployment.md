@@ -3,7 +3,7 @@ lang: ja-JP
 title: "Docker Compose でデプロイ"
 sourceLocale: zh-CN
 translationStatus: translated
-translationSourceHash: 04059e2be511cb497765b5a2ddb3cea0a2d56c77c942698fce2d958480940abf
+translationSourceHash: 428995ecb9fcb24fdec3d9bb432de66cf1ce0fd8337b8ee3f2153b253476ba96
 ---
 
 <!-- i18n-source-locale: zh-CN; locale routes and page title are maintained independently. -->
@@ -73,10 +73,15 @@ docker pull hub.fnknock.cn/kcilnk/fn-knock:latest
 | --- | --- | --- |
 | `FN_KNOCK_IMAGE` | `hub.fnknock.cn/kcilnk/fn-knock:latest` | デフォルトでは `latest`。Docker Hub のイメージまたは固定バージョンタグへ変更可能 |
 | `ADMIN_VIEW_PORT` / `GO_REPROXY_PORT` | `7991` / `7999` | 管理パネルと公開ゲートウェイのホスト側ポート |
+| `FN_KNOCK_CLOUDFLARE_INGRESS_PORT` | `17999` | Cloudflare Tunnel のローカルオリジンポート |
 | `FN_KNOCK_DOCKER_IPV4_SUBNET` | `172.30.0.0/16` | ブリッジモード専用。競合する場合は別のプライベート CIDR に変更 |
 | `FN_KNOCK_DOCKER_IPV6_SUBNET` | `fd42:fb33:7f7a:100::/64` | ブリッジモード専用。Docker bridge の IPv6 ULA `/64` |
 | `DOCKER_ADMIN_TRUSTED_PROXY_CIDRS` | 空 | `7991` が信頼済みリバースプロキシの背後にある場合のみ、プロキシの送信元 IP または CIDR を設定 |
 | `DOCKER_DISCOVER_LAN_IP` | 空 | サードパーティー製リバースプロキシがホストの LAN アドレスを自動検出できない場合のみ設定 |
+
+Docker のホストネットワークと FPK を同じマシンで使う場合は、管理、認証、バックエンド、プロキシの各ポートを分けてください。Docker がすでに `17999` を使用している場合は、fnOS アプリセンターの FPK 設定で Cloudflare Tunnel のオリジンポートを空いている `27999` などに変更して起動します。既存の Docker トンネルは元のアドレスを使用できます。
+
+Docker 側を変更する場合は、`.env` に `FN_KNOCK_CLOUDFLARE_INGRESS_PORT=27999` を設定します。古い Compose ファイルにはサンプルと同じ変数を `environment` に追加し、`docker compose up -d` でコンテナを再作成してください。ポート変更後、手動トンネルは Cloudflare の HTTP Service URL をトンネル画面に表示されるアドレス（例：`http://127.0.0.1:27999`）に変更します。管理対象のトンネルは設定を再度プレビューして適用してください。
 
 ### 04 `docker-compose.yml` を作成
 
@@ -128,6 +133,7 @@ docker compose logs -f fn-knock
 | `7998` | Rust バックエンド | ホスト loopback / 内部 | 通常は既定値のまま使用 |
 | `7997` | 認証フロントエンド | ホスト loopback / 内部 | 通常は既定値のまま使用 |
 | `7996` | Go ゲートウェイ管理 | ホスト loopback / 内部 | 通常は既定値のまま使用 |
+| `17999` | Cloudflare Tunnel のローカルオリジンポート | `127.0.0.1` | 127.0.0.1 で待ち受け、同じネットワーク名前空間の cloudflared が使用します。 |
 
 1. `http://<ホストIP>:7991` を開き、Docker 管理パネルのパスワードを設定してログインします。
 2. 管理パネルでリバースプロキシ、サブドメイン、証明書、認証を設定します。

@@ -149,7 +149,9 @@ https://nas.example.com/
 
 高级用户仍可展开 `手动 Tunnel Token`，粘贴从 Cloudflare 取得的 Tunnel Token，并选择传输协议。`自动`会优先尝试 QUIC，失败时回退 HTTP/2；只有 UDP `7844` 明确被阻断时才固定 HTTP/2。
 
-手动模式不会自动创建 Tunnel、DNS 或 Ingress，需要自行在 Cloudflare 配置 Public Hostname。HTTP Service URL 使用页面显示的专用回源地址：常规部署为 `http://127.0.0.1:17999`，FPK Lite 为 `http://127.0.0.1:18999`，适用于 cloudflared 与网关同机运行。旧配置若回源普通 `7999` 端口，应改为专用入口；普通网关不会信任 `CF-Connecting-IP`。专用入口要求该头存在且为单个有效 IP，否则返回 HTTP 400，不回退到 XFF 或本机地址，也不要将该入口公开转发给其他来源。自管进程和 Windows 的安装、Token、日志及生命周期仍需自行管理。
+手动模式不会自动创建 Tunnel、DNS 或 Ingress，需要自行在 Cloudflare 配置 Public Hostname。HTTP Service URL 使用页面显示的专用回源地址：常规部署为 `http://127.0.0.1:17999`，FPK Lite 为 `http://127.0.0.1:18999`，适用于 cloudflared 与网关同机运行。旧配置若回源普通 `7999` 端口，应改为专用入口；普通网关不会信任 `CF-Connecting-IP`。专用入口要求该头存在且为单个有效 IP，否则返回 HTTP 400，不回退到 XFF 或本机地址，也不要将该入口公开转发给其他来源。自管进程和 Windows 的安装、Token、日志及生命周期仍需自行管理。在 Docker 桥接模式下，cloudflared 与网关必须共享容器网络命名空间才能使用这个回环地址。
+
+Docker 使用 HOST 网络与 FPK 同机时，先错开管理、认证、后端和代理端口。如果 Docker 已使用 `17999`，可在 fnOS 应用中心打开 FPK 设置，将「Cloudflare Tunnel 本地回源端口」设为空闲的 `27999` 后启动。已有 Docker 隧道可继续使用原地址。修改端口后，手工隧道需将 Cloudflare 的 HTTP Service URL 改为穿透页面显示的地址，例如 `http://127.0.0.1:27999`。托管隧道请重新预览并应用配置。
 
 ## 删除与清理
 

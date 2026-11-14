@@ -3,7 +3,7 @@ lang: zh-TW
 title: "控制台與系統更新"
 sourceLocale: zh-CN
 translationStatus: translated
-translationSourceHash: 93454c050fe00c4ebed1bdd9ffae1d7f723ea9e8eb71aff8fccd14513d97dbe2
+translationSourceHash: 4eef83ae7f9aa22bdd30c96a9371a8e66a69236a20b960508167d3020643027d
 ---
 
 <!-- i18n-source-locale: zh-CN; locale routes and page title are maintained independently. -->
@@ -67,6 +67,8 @@ translationSourceHash: 93454c050fe00c4ebed1bdd9ffae1d7f723ea9e8eb71aff8fccd14513
 ## 飛牛原生 FPK 更新
 
 請在 `系統設定 → 更新` 中檢查新版本。偵測到更新後，頁面會下載符合裝置架構的 FPK 與 Checksum 檔案，再透過飛牛應用程式中心安裝並重新啟動應用程式。下載、驗證與安裝期間會顯示進度；進入安裝階段後請勿關閉頁面。
+
+標準 FPK 的應用程式內更新會保留 Cloudflare 回源連接埠。未曾設定的舊安裝會沿用 `17999`。若先前更新在解除安裝後中斷，應用程式中心會顯示尚未安裝。請保留應用程式資料，在應用程式中心手動安裝符合裝置架構的最新穩定版標準 FPK，再確認連接埠與閘道狀態。
 
 更新期間，管理後台與閘道會短暫無法使用。頁面會等待新後端回報已就緒，再透過隔離快取的網址載入新前端；若瀏覽器仍要求已替換的舊 JavaScript 分塊，管理後台最多自動重新整理一次，避免空白頁或重新整理迴圈。只有自動復原仍失敗時，才會顯示手動重新載入提示。自動重新連線逾時不代表安裝一定失敗，請從飛牛桌面重新開啟並檢查執行狀態。
 

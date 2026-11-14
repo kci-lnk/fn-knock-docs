@@ -3,7 +3,7 @@ lang: zh-TW
 title: "連接埠、入口與 URL 路徑"
 sourceLocale: zh-CN
 translationStatus: translated
-translationSourceHash: a3dd053ab9db2b2f8b062f4ea15e11fbb3e583821c3909f51aa4007cbbd413ba
+translationSourceHash: 764b25a607006be4fc14b3f2583347904d378c4a60737cb66246a2a0ac26fde0
 ---
 
 # 連接埠、入口與 URL 路徑
@@ -20,6 +20,7 @@ translationSourceHash: a3dd053ab9db2b2f8b062f4ea15e11fbb3e583821c3909f51aa4007cb
 | `7998` | 管理後端 | fnOS 原生 FPK 的桌面 CGI 會 Proxy 至此；Docker 也在內部使用此連接埠 |
 | `7997` | 身分驗證服務 | 處理登入、登出、Passkey 與人機驗證 |
 | `7996` | 閘道管理連接埠 | 管理後端與 Go 閘道之間的內部通訊 |
+| `17999` (FPK Lite: `18999`) | Cloudflare Tunnel 本機回源連接埠 | 僅監聽 127.0.0.1，供同一網路命名空間中的 cloudflared 使用。 |
 | `7999` | 閘道入口 | 接收 Web 業務流量，並執行身分驗證與路由 |
 
 連接埠可在安裝時修改。疑難排解時，請以實際部署設定及後台顯示的存取入口為準，不要假設所有安裝都使用預設值。

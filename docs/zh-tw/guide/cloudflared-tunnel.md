@@ -3,7 +3,7 @@ lang: zh-TW
 title: "Cloudflare Tunnel（cloudflared）設定"
 sourceLocale: zh-CN
 translationStatus: translated
-translationSourceHash: 499de7529083adccb4d0fb417e7eea83cd0468e1d6da1dd6e557caa8e2d7a6dc
+translationSourceHash: 1605d32ae2275188c291fb2122087b5df9868e7ea0e0225ba6c98289c79083d1
 ---
 
 <!-- i18n-source-locale: zh-CN; locale routes and page title are maintained independently. -->
@@ -163,7 +163,9 @@ IP 註冊機構或 GeoIP 顯示「美國」，不代表 Request 落地在美國�
 
 進階使用者仍可展開 `手動 Tunnel Token`，貼上從 Cloudflare 取得的 Tunnel Token 並選擇傳輸 Protocol。`自動`會先嘗試 QUIC，失敗時回退 HTTP/2；只有 UDP `7844` 明確遭封鎖時才固定 HTTP/2。
 
-手動模式不會建立 Tunnel、DNS 或 Ingress，需自行在 Cloudflare 設定 Public Hostname。HTTP Service URL 使用頁面顯示的專用回源位址：一般部署為 `http://127.0.0.1:17999`，FPK Lite 為 `http://127.0.0.1:18999`，適用於 cloudflared 與閘道同機執行。原本指向一般 `7999` Port 的設定應改用專用入口；一般閘道不信任 `CF-Connecting-IP`。專用入口要求該 Header 存在且包含單一有效 IP，否則回傳 HTTP 400，不回退至 XFF 或本機位址。不可將專用入口公開轉送給其他來源。自管程序與 Windows 的安裝、Token、日誌及生命週期仍需自行管理。
+手動模式不會建立 Tunnel、DNS 或 Ingress，需自行在 Cloudflare 設定 Public Hostname。HTTP Service URL 使用頁面顯示的專用回源位址：一般部署為 `http://127.0.0.1:17999`，FPK Lite 為 `http://127.0.0.1:18999`，適用於 cloudflared 與閘道同機執行。原本指向一般 `7999` Port 的設定應改用專用入口；一般閘道不信任 `CF-Connecting-IP`。專用入口要求該 Header 存在且包含單一有效 IP，否則回傳 HTTP 400，不回退至 XFF 或本機位址。不可將專用入口公開轉送給其他來源。自管程序與 Windows 的安裝、Token、日誌及生命週期仍需自行管理。在 Docker 橋接模式下，cloudflared 與閘道必須共用容器的網路命名空間才能使用此回環位址。
+
+Docker 使用 HOST 網路與 FPK 共用主機時，請先錯開管理、驗證、後端與 Proxy 連接埠。若 Docker 已使用 `17999`，可在 fnOS 應用程式中心的 FPK 設定中將 Cloudflare Tunnel 本機回源連接埠改為可用的 `27999` 再啟動。既有 Docker Tunnel 可繼續使用原位址。修改連接埠後，請將手動 Tunnel 的 Cloudflare HTTP Service URL 改為穿透頁面顯示的位址，例如 `http://127.0.0.1:27999`。託管 Tunnel 請重新預覽並套用設定。
 
 ## 中斷連線與清理
 
