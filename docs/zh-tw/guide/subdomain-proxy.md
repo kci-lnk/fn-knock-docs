@@ -3,7 +3,7 @@ lang: zh-TW
 title: "子網域路由"
 sourceLocale: zh-CN
 translationStatus: translated
-translationSourceHash: 5cea477483234aa442d5aa5fd39a497fe9e0b828a38c701ac8cd84d4e5537d03
+translationSourceHash: 7013aee5d44b7b18f3f77e7907997b444fba64b516b1659dd3c780bc03e153d0
 ---
 
 <!-- i18n-source-locale: zh-CN; locale routes and page title are maintained independently. -->
@@ -210,11 +210,72 @@ docs.example.com -> 目錄 /srv/docs
 
 ### 深度監控
 
-一般 Request Log 無法解釋 HTTP 或 WebSocket 問題時，可從單一服務 Host 的 `更多 → 深度監控` 啟動限時擷取。監控只接受已設定的精確 Host，預設持續 `30` 分鐘，最長 `2` 小時；頁面會顯示即時摘要，並可下載包含 Request、Response、Upstream 與 WebSocket Payload 資訊的 ZIP。
+介面報錯、登入後反覆重新導向，或 WebSocket 剛連上就斷線時，單看 Request Log 的路徑和狀態碼，往往看不出原因。`深度監控` 可針對單一服務 Host 限時擷取請求、回應與 WebSocket 訊框，下載後檢查詳細內容。
 
-深度監控會將 Cookie、`Authorization`、Request Body、Response Body 與 WebSocket 原始 Frame 以未遮蔽形式寫入閘道磁碟。只在重現問題所需的短時間內啟用，完成後立即停止並清除；未手動刪除的資料會在工作階段停止 `24` 小時後自動移除。匯出的壓縮檔應視同憑據檔案，不要直接上傳至公開 Issue 或群組聊天。
+它的作用類似在閘道內抓包：記錄用戶端送了什麼、閘道轉送給誰、上游回傳什麼，以及最後傳回用戶端的內容。匯出的是包含 HTTP / WebSocket 解析資料的日誌 ZIP，不是供 Wireshark 使用的 PCAP 檔案。
 
-即時文字區只保留最近 `1000` 行摘要；若看到捨棄計數、Quota 用盡、寫入過載或儲存錯誤，請以下載包與工作階段停止原因為準。深度監控用於短期故障取證，不能取代常時啟用的[Request Log](/zh-tw/guide/request-logs)、[WAF](/zh-tw/guide/waf)或 Upstream 應用程式 Log。
+![深度監控記錄閘道兩側的請求與回應，提供即時摘要和可下載日誌](/images/deep-monitor/flow-zh-tw.svg)
+
+圖中四個位置依序是用戶端請求、送往上游的請求、上游回應及傳回用戶端的回應。對照兩側記錄可檢查標頭變化、重新導向來源和回應內容。若請求已被閘道驗證或 WAF 攔截、未送往上游，就不會有對應的上游互動。
+
+#### 可以記錄什麼
+
+| 內容 | 檢查項目 |
+| --- | --- |
+| 位址與來源 | 方法、含查詢參數的 URI、用戶端 IP、User-Agent、來源頁面及驗證身分 |
+| 請求標頭 | 用戶端傳入與閘道送往上游的 Cookie、`Authorization`、代理標頭等 |
+| 請求本文 | 閘道實際讀取的 JSON、表單或上傳資料；未讀取的內容不會補齊 |
+| 回應標頭與本文 | 上游與用戶端兩側的狀態碼、`Location`、`Set-Cookie` 及回傳內容 |
+| 路由與處理結果 | 實際上游位址、驗證決定、WAF 命中或攔截、代理錯誤 |
+| 耗時 | 總耗時及實際發生的 DNS、連線、TLS、等待首個位元組等階段；重用連線不一定有新的解析或握手記錄 |
+| WebSocket | 握手、雙向訊框方向、類型、承載資料、關閉碼及原因 |
+
+二進位內容仍以二進位保存；壓縮的 HTTP 本文與 WebSocket 訊框可能需解壓縮後才能閱讀。HTTP 標頭是解析後的欄位，不保留原始大小寫、順序及傳輸分塊格式。
+
+#### 開始擷取並重現問題
+
+1. 在 `映射管理 → 子域` 找到服務 Host，開啟 `更多 → 深度監控`。只接受已設定的精確 Host，例如 `nas.example.com`，不接受 `*.example.com`。
+2. 點選 `開始深度監控`。頁面預設擷取 `30` 分鐘，後端允許的單次時長最長 `2` 小時；頁面顯示狀態、剩餘時間、儲存大小與事件數。
+3. 在發生問題的用戶端重做一次操作。開始前的流量不會補錄；既有 WebSocket 也應重新連線。
+4. 確認即時摘要出現相應的方法、路徑、狀態或訊框事件。等待請求完成；長連線則先完成重現並斷線，再點選 `停止`。
+5. 點選 `下載日誌` 保存 ZIP。排查後使用 `清空日誌` 刪除該 Host 已停止的工作階段及記錄；擷取期間不能清空。
+
+擷取在閘道執行，離開頁面不會停止。重現完成後應主動停止。
+
+#### 查看完整請求與回應
+
+即時區域只提供摘要，**不會顯示完整的請求或回應本文**。頁面保留最近 `1000` 行，過長單行也會截斷；移除舊行不代表磁碟記錄遭刪除。
+
+| 檔案 | 用法 |
+| --- | --- |
+| `README.md` | 日誌包說明與查詢範例 |
+| `session.json` | Host、起止時間、狀態、停止原因、事件數、捨棄計數與配額 |
+| `events.jsonl` | 每行一個事件；按時間、路徑或 IP 找到請求，檢查標頭、上游與耗時等詳情 |
+| `payloads.jsonl` | 本文與實際檔案的對照清單，包含擷取大小及截斷標記 |
+| `payloads/*.payload` | 請求本文、回應本文或訊框的原始承載資料，依內容類型選工具讀取 |
+
+HTTP 事件以 `exchange_id` 關聯，WebSocket 事件以 `connection_id` 關聯。上游與用戶端的回應本文相同時可能合併保存。`events.pb` 和 `events.idx` 供程式使用，日常排查通常不必開啟。
+
+例如儲存操作回傳 `400`，可找到對應的 `http_exchange`，檢查 `Content-Type`、請求本文與回應錯誤。若為 `302`，則對照 `Location`、Cookie 與驗證結果判斷重新導向來源。只有開始而無完成事件，也可能是請求尚未結束或擷取提前停止。
+
+安裝 `jq` 後，可在解壓縮目錄執行：
+
+```bash
+jq 'select(.summary.type == "http_exchange")' events.jsonl
+jq 'select(.summary.type == "ws_frame")' events.jsonl
+```
+
+#### 範圍、限制與清理
+
+只記錄指定 Host 在監控期間經過 fn-knock 的流量。直接存取上游、由瀏覽器或前置 CDN 快取回覆，以及到達閘道前就失敗的請求都不在其中。上游內部的資料庫查詢等仍需查閱應用程式日誌。
+
+單份本文或訊框承載資料上限為 `16 MiB`，單一工作階段儲存配額為 `2 GiB`。超出大小會標記截斷，配額耗盡、寫入過載或儲存錯誤可能提前停止擷取。應先檢查狀態、停止原因、捨棄計數與 `truncated` 標記，不要把未擷取到的內容當成沒有傳送。
+
+::: warning 日誌包含未遮蔽的憑據與本文
+Cookie、`Authorization`、密碼、權杖、本文與 WebSocket 原始訊框可能直接寫入閘道磁碟。只在重現問題時啟用，完成後停止並清空；未手動刪除的資料會在工作階段停止 `24` 小時後自動清理。清理不會刪除已下載的 ZIP 或解壓縮檔案，分享前應另行遮蔽敏感資料，不要直接上傳原始日誌包到公開 Issue 或群組聊天。
+:::
+
+日常存取紀錄使用 [Request Log](/zh-tw/guide/request-logs)，防護規則使用 [WAF](/zh-tw/guide/waf)；需要核對具體請求和回應內容時再開啟深度監控。
 
 ## Host 路由的延伸能力
 

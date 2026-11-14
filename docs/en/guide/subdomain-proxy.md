@@ -3,7 +3,7 @@ lang: en-US
 title: "Subdomain Routing"
 sourceLocale: zh-CN
 translationStatus: translated
-translationSourceHash: 5cea477483234aa442d5aa5fd39a497fe9e0b828a38c701ac8cd84d4e5537d03
+translationSourceHash: 7013aee5d44b7b18f3f77e7907997b444fba64b516b1659dd3c780bc03e153d0
 ---
 
 <!-- i18n-source-locale: zh-CN; locale routes and page title are maintained independently. -->
@@ -210,11 +210,72 @@ Detected candidates do not guarantee target reachability. Inside Docker, `127.0.
 
 ### Deep Monitor
 
-When normal request logs cannot explain an HTTP or WebSocket problem, start a time-limited capture from `More → Deep monitor` on the individual application Host. Monitoring accepts only an exact Host that is already configured. It runs for `30` minutes by default and at most `2` hours. The page shows live summaries and lets you download a ZIP containing request, response, upstream, and WebSocket payload information.
+When an API fails, a login keeps redirecting, or a WebSocket disconnects immediately, a path and status code often do not explain the problem. `Deep monitoring` temporarily captures requests, responses, and WebSocket frames for one business Host so their contents can be inspected offline.
 
-Deep Monitor writes cookies, `Authorization`, request and response bodies, and raw WebSocket frames to gateway storage without redaction. Enable it only long enough to reproduce the problem, then stop and clear it immediately. Data that is not removed manually is deleted `24` hours after the session stops. Treat the exported archive like a credential file; do not upload it directly to a public issue or group chat.
+It works like a capture point inside the gateway: it records what the client sent, what the gateway forwarded, what the upstream returned, and what was sent back to the client. The export is a log ZIP containing parsed HTTP / WebSocket data, rather than a PCAP file for Wireshark.
 
-The live text area retains only the latest `1000` summary lines. If you see dropped events, quota exhaustion, write overload, or storage errors, use the download archive and session stop reason as the authoritative record. Deep Monitor is temporary incident capture; it does not replace always-on [Request Logs](/en/guide/request-logs), [WAF](/en/guide/waf), or upstream application logs.
+![Requests and responses pass through fn-knock, which records both sides and provides live summaries and downloadable logs](/images/deep-monitor/flow-en.svg)
+
+The four positions show the client request, upstream request, upstream response, and client response. Comparing them helps locate changed headers, redirects, or unexpected response content. A request rejected by authentication or WAF before forwarding has no corresponding upstream exchange.
+
+#### What is recorded
+
+| Content | What to inspect |
+| --- | --- |
+| Address and source | Method, URI including query parameters, client IP, User-Agent, referer, and associated identity |
+| Request headers | Headers received from the client and sent upstream, including Cookie, `Authorization`, and proxy headers |
+| Request body | Data actually read by the gateway, such as JSON, forms, and uploads; unread content cannot be reconstructed |
+| Response headers and bodies | Upstream and client responses, including status, `Location`, `Set-Cookie`, and returned content |
+| Routing and decisions | Actual upstream address, authentication decision, WAF matches or blocks, and proxy errors |
+| Timings | Total time and stages that occurred, such as DNS, connection, TLS, and time to first byte; reused connections may have no new DNS or handshake timing |
+| WebSocket | Handshake, frame direction, type and payload, close code, and close reason |
+
+Binary content remains binary. Compressed HTTP bodies and WebSocket frames may require decompression. Headers contain parsed fields; original casing, order, and transfer chunk formatting are not preserved.
+
+#### Capture a reproduction
+
+1. Open `Mapping management → Subdomains`, find the business Host, and select `More → Deep monitoring`. Only configured exact Hosts are accepted, such as `nas.example.com`; `*.example.com` cannot capture all subdomains.
+2. Click `Start deep monitoring`. The page starts a `30`-minute capture; the backend allows up to `2` hours per session. Status, remaining time, stored bytes, and event count appear on the page.
+3. Repeat the failing action in the affected client. Earlier traffic is not recovered. Reconnect an existing WebSocket after starting capture.
+4. Confirm the method, path, status, or frame events appear. Wait for the request to finish; finish reproducing and close long-lived connections before clicking `Stop`.
+5. Select `Download logs` to save the ZIP. After analysis, use `Clear logs` to delete stopped sessions and records for this Host. Clearing is disabled during capture.
+
+Capture runs in the gateway and continues when the page is closed. Stop it after reproducing the problem.
+
+#### Read the full request and response
+
+The live area shows summaries, **not full request or response bodies**. It keeps the latest `1000` lines and truncates long lines. Removing old lines from the page does not delete disk records.
+
+| File | Purpose |
+| --- | --- |
+| `README.md` | Archive instructions and query examples |
+| `session.json` | Host, start/stop times, state, stop reason, event and dropped counts, and quotas |
+| `events.jsonl` | One event per line; locate requests by time, path, or IP, then inspect headers, upstream, timings, and other details |
+| `payloads.jsonl` | Maps body records to payload files and reports captured sizes and truncation |
+| `payloads/*.payload` | Raw request bodies, response bodies, or frame payloads; open with tools appropriate to their content type |
+
+Use `exchange_id` to associate HTTP events and `connection_id` for WebSocket events. Identical upstream and client response bodies may share a stored copy. The program files `events.pb` and `events.idx` normally do not need manual inspection.
+
+For a save operation returning `400`, locate its `http_exchange` event, inspect `Content-Type` and the request body, then read the response error. For `302`, compare `Location`, cookies, and authentication results to identify where the redirect originated. A start event without a completion event can also mean the request is still open or capture stopped early.
+
+With `jq` installed, run these in the extracted directory:
+
+```bash
+jq 'select(.summary.type == "http_exchange")' events.jsonl
+jq 'select(.summary.type == "ws_frame")' events.jsonl
+```
+
+#### Scope, limits, and cleanup
+
+Only traffic for the selected Host passing through fn-knock during capture is recorded. Direct upstream access, browser or CDN cache hits served before the gateway, and failures before reaching it are absent. Application internals, such as database queries, still require application logs.
+
+Each body or frame payload is limited to `16 MiB`; each session has a `2 GiB` storage quota. Oversized payloads are marked as truncated. Quota exhaustion, write overload, or storage errors can stop capture early. Check session state, stop reason, dropped counts, and payload `truncated` flags before interpreting missing data as data never sent.
+
+::: warning Unredacted credentials and bodies
+Cookies, `Authorization`, passwords, tokens, bodies, and raw WebSocket frames can be written to gateway disk without masking. Capture only while reproducing the issue, then stop and clear. Remaining data is automatically removed `24` hours after the session stops. Downloaded ZIPs and extracted files are not removed by this cleanup; redact them separately before sharing and do not post original archives to public issues or group chats.
+:::
+
+Use [request logs](/en/guide/request-logs) for routine access review and [WAF](/en/guide/waf) for protection rules. Deep monitoring is for investigating specific request and response contents.
 
 ## Additional Host-Routing Capabilities
 
