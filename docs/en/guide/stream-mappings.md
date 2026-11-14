@@ -3,7 +3,7 @@ lang: en-US
 title: "TCP/UDP Stream Proxying"
 sourceLocale: zh-CN
 translationStatus: translated
-translationSourceHash: 57742c6204b4d9cf415678c116565161baf69c7ae010bbb57cd6aac3b8afc61a
+translationSourceHash: 32c53e5d5a7fa2a188784b57247c2df20b9fa627b4ad1d8a2fe686457b3d6dea
 ---
 
 <!-- i18n-source-locale: zh-CN; locale routes and page title are maintained independently. -->
@@ -59,13 +59,19 @@ The Target must be reachable from the fn-knock runtime environment. In Docker, `
 
 The list search matches protocol, External port, Comment, Target address, service-detection results, and authentication state. You can edit a Comment directly in the list; use the mapping editor for protocol, port, Target, or authentication changes.
 
+## Individual and bulk actions
+
+The list offers individual enable, disable, and delete actions. Enter selection mode to apply them to selected rules; the confirmation dialog lists affected rules. Select all applies only to the current search results, and changing the search clears the selection. TCP and UDP rules remain independent even when they share a port.
+
+Manual disabling preserves the rule, authentication, and service profile while stopping its listener. Re-enabling still requires the global feature switch, supported mode, and valid ports. Editing a disabled rule does not re-enable it. Delete removes the rule configuration; use disable for a temporary pause. If another page has changed the configuration, refresh and review the list before retrying.
+
 ## Service Detection and Strict Protocol Validation
 
 A newly saved Protocol mapping remains enabled and initially shows `Strict validation off`. After saving, open the rule's actions menu and select `Probe`. The system actively connects to the Target. When the result identifies a strictly validatable service with high confidence, it records the service profile and enables `Strict protocol validation`. When the result can identify only the service type, it records that profile but leaves strict validation off. If probing fails or is inconclusive, the mapping remains enabled with strict validation off.
 
 Upstream authentication can make an HTTP probe see only `401`, preventing it from reliably distinguishing ordinary HTTP from a service such as WebDAV. In that case, select `Specify service type` from the actions menu and verify what is actually running at the Target. If that service supports strict validation, you can choose `Confirm and enable validation`; an identification-only service can still be recorded while strict validation remains off. Selecting the wrong strict type rejects legitimate connections as a protocol mismatch. Clearing a manually specified service type turns off strict validation but does not disable the mapping.
 
-Changing a rule's transport, External port, or Target invalidates its previous service profile and turns off strict validation, but the mapping remains enabled. Probe the new Target or specify its service type before relying on strict protocol filtering. An already verified service profile is preserved only when these three fields remain unchanged and you edit a field such as the Comment or login requirement.
+Changing a rule's transport, External port, or Target invalidates its previous service profile and turns off strict validation, while preserving its manual enabled/disabled state. Probe the new Target or specify its service type before relying on strict protocol filtering. An already verified service profile is preserved only when these three fields remain unchanged and you edit a field such as the Comment or login requirement.
 
 Existing rules may appear as legacy or as not using strict validation. Updating the application does not assign a service type to them automatically. Verify each Target and run `Probe`; until then, the mapping can continue forwarding with strict validation off.
 

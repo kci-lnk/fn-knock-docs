@@ -3,7 +3,7 @@ lang: en-US
 title: "Event Center and Notifications"
 sourceLocale: zh-CN
 translationStatus: translated
-translationSourceHash: becd27ae6a14a9bf6c2845ad951b2a42535b1eff1ddb2041a004b2e44a797cde
+translationSourceHash: e40d3fa102d24d926e5b93d61c01e0bf373173945955dadb84e6f58df9516c20
 ---
 
 <!-- i18n-source-locale: zh-CN; locale routes and page title are maintained independently. -->
@@ -134,6 +134,8 @@ When creating a provider, set its name, type, enabled state, and connection conf
 You can test the draft configuration before saving, and test it again from the provider list afterward. When editing, sensitive fields display `Already configured. Leave blank to keep it.` Do not paste an old secret again just to preserve it.
 
 Webhook URLs, Tokens, SMTP passwords, and recipient identifiers are sensitive configuration and must not be included in public logs or screenshots. The backend prevents a provider from being deleted while a rule references it; adjust or delete those rules first.
+
+WeCom robots send plain text by default. Enable `Markdown format` in the provider connection settings and save to request formatted messages. Mobile-number mentions force a plain-text fallback, as does Markdown content over `4096` bytes. Plain text is truncated to `2048` bytes. Test with the actual target after enabling the option to verify content and mentions.
 
 ## Custom Webhook content
 

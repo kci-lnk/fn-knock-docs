@@ -3,7 +3,7 @@ lang: zh-TW
 title: "事件中心與通知"
 sourceLocale: zh-CN
 translationStatus: translated
-translationSourceHash: becd27ae6a14a9bf6c2845ad951b2a42535b1eff1ddb2041a004b2e44a797cde
+translationSourceHash: e40d3fa102d24d926e5b93d61c01e0bf373173945955dadb84e6f58df9516c20
 ---
 
 <!-- i18n-source-locale: zh-CN; locale routes and page title are maintained independently. -->
@@ -134,6 +134,8 @@ Docker 中顯示的是 Container Runtime 可見的 CPU 與記憶體限制；若�
 儲存前可測試表單中的草稿設定；儲存後也能從清單再次測試。編輯敏感欄位時會顯示「已設定，留空則維持不變」；不需要為了保留金鑰而再次貼上舊值。
 
 Webhook URL、Token、SMTP 密碼與接收識別碼等都屬於敏感設定，不可貼至公開 Log 或截圖。供應商已被規則引用時，後端會阻止刪除；請先調整或刪除對應規則。
+
+企業微信機器人預設傳送純文字。需要格式化正文時，在供應商連線設定開啟 `Markdown 格式` 並儲存。設定手機號碼提及或 Markdown 正文超過 `4096` 位元組時，會回退純文字；純文字依 `2048` 位元組上限截斷。啟用後應對實際目標傳送測試訊息，確認正文與提及結果。
 
 ## Webhook 自訂內容
 

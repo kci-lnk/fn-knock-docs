@@ -3,7 +3,7 @@ lang: ja-JP
 title: "イベントセンターと通知"
 sourceLocale: zh-CN
 translationStatus: translated
-translationSourceHash: becd27ae6a14a9bf6c2845ad951b2a42535b1eff1ddb2041a004b2e44a797cde
+translationSourceHash: e40d3fa102d24d926e5b93d61c01e0bf373173945955dadb84e6f58df9516c20
 ---
 
 <!-- i18n-source-locale: zh-CN; locale routes and page title are maintained independently. -->
@@ -134,6 +134,8 @@ Markdown、操作ボタン、メンション、メッセージ長への対応は
 保存前にフォームの下書き設定をテストでき、保存後も一覧から再度テストできます。編集時、機密フィールドには「すでに設定されています。変更しない場合は空白のままにしてください」と表示されます。シークレットを維持するために、以前の値を再度貼り付ける必要はありません。
 
 Webhook URL、トークン、SMTP パスワード、受信者識別子などは機密情報です。公開ログやスクリーンショットに含めないでください。プロバイダーがルールから参照されている場合、バックエンドによって削除が拒否されます。先に該当するルールを変更または削除してください。
+
+WeCom ロボットは既定でプレーンテキストを送信します。書式を使うにはプロバイダーの接続設定で Markdown 形式を有効にして保存します。電話番号によるメンションや `4096` バイトを超える Markdown 本文はプレーンテキストへ切り替わり、テキストは `2048` バイト以内に切り詰められます。実際の宛先へテスト送信して本文とメンションを確認してください。
 
 ## Webhook のカスタム内容
 
