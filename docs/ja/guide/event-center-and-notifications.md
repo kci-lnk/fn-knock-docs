@@ -3,7 +3,7 @@ lang: ja-JP
 title: "イベントセンターと通知"
 sourceLocale: zh-CN
 translationStatus: translated
-translationSourceHash: e40d3fa102d24d926e5b93d61c01e0bf373173945955dadb84e6f58df9516c20
+translationSourceHash: ff73b1e7935e3d47c6eeb4ccb3167e570b880fcbc6fd8531bb846ae5ec42bdd8
 ---
 
 <!-- i18n-source-locale: zh-CN; locale routes and page title are maintained independently. -->
@@ -60,6 +60,8 @@ translationSourceHash: e40d3fa102d24d926e5b93d61c01e0bf373173945955dadb84e6f58df
 ## コアサービスの状態と診断
 
 `イベントセンター → 状態` は 5 秒ごとに更新され、管理サービス、Go ゲートウェイプロセス、ゲートウェイのデータプレーン、認証ブリッジ、ストレージ、設定同期のヘルス状態を表示します。プロセスカードにはバージョン、PID、起動時刻、CPU、メモリ、Go ランタイム情報も表示され、サービスカードにはプローブ遅延と連続失敗の理由が表示されます。`依存先によりブロック` は、コンポーネント自体は動作可能でも必要な依存コンポーネントが準備できていない状態です。
+
+管理サービスの再起動後、前回の実行に停止記録がなく終了も観測されていない場合、状態ページとイベントセンターには終了理由が不明と表示されます。対応する異常終了の記録がある場合は、確認済みの障害として報告されます。
 
 状態ページでは、次の 3 種類の診断情報を利用できます。
 

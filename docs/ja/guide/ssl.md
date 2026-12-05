@@ -3,7 +3,7 @@ lang: ja-JP
 title: "TLS 証明書と HTTPS"
 sourceLocale: zh-CN
 translationStatus: translated
-translationSourceHash: 04443aa53cf0fd468db1b2807828c2698532c2b44ef02b17fe563624c34b877a
+translationSourceHash: ac0916b6ee3dc4edb1dc88c8cfb9706e03f5809f20de74eb02fe3cf17eb3c715
 ---
 
 <!-- i18n-source-locale: zh-CN; locale routes and page title are maintained independently. -->
@@ -267,6 +267,8 @@ Certd で発行成功でも fn-knock が `最初の送信を待機中` のまま
 
 Windows 以外のプラットフォームで初めて使用する場合は、先に `システム設定 → ACME` で `acme.sh` を初期化し、必要に応じてデフォルトの認証局を選択します。認証局の切り替えが影響するのは、以後の申請と自動更新だけです。発行済みまたは展開済みの証明書が直ちに置き換わることはありません。
 
+DNSHE で DNS-01 検証を行うには、`DNSHE` を選び、API 管理で発行した `DNSHE_API_KEY` と `DNSHE_API_SECRET` を入力します。Windows 以外の ACME 申請と、Windows ネイティブ版の DNS-01 証明書ページの両方で利用できます。
+
 ACME の各申請設定には、次の内容が個別に保存されます。
 
 - 名前と 1 つ以上のドメイン
@@ -315,7 +317,7 @@ DNS 認証情報は保存済みのメイン・追加 DDNS ターゲットから�
 
 Windows x86_64 版では、`SSL / HTTPS → DNS-01 証明書` から証明書を申請します。証明書クライアントはインストールパッケージに組み込まれているため、ACME.sh の初期化やダウンロードは不要です。この経路では Let's Encrypt と DNS-01 検証だけを使用し、HTTP-01 や他の認証局への切り替えは利用できません。
 
-ページでサポート対象の DNS プロバイダーを選択し、必要最小限の権限を持つ API 認証情報を保存してください。現在は Aliyun DNS、Baidu Cloud DNS、Cloudflare、DNSPod、Tencent Cloud DNSPod、DuckDNS、Dynu、dynv6、GoDaddy、Huawei Cloud DNS、Porkbun、West.cn をサポートしています。Cloudflare では API Token と Global API Key の 2 種類の認証情報を利用できますが、Zone を限定した Token を優先してください。
+ページでサポート対象の DNS プロバイダーを選択し、必要最小限の権限を持つ API 認証情報を保存してください。現在は Aliyun DNS、Baidu Cloud DNS、Cloudflare、DNSHE、DNSPod、Tencent Cloud DNSPod、DuckDNS、Dynu、dynv6、GoDaddy、Huawei Cloud DNS、Porkbun、West.cn をサポートしています。Cloudflare では API Token と Global API Key の 2 種類の認証情報を利用できますが、Zone を限定した Token を優先してください。
 
 新しい申請設定では自動更新がデフォルトで有効になり、発行に成功した証明書は証明書ストアへ追加されます。単一の有効な証明書モードでは、初回発行後に手動で現在の証明書として設定する必要があります。Windows のページでは `acme.sh` の初期化は不要で、認証局の切り替えもありません。
 

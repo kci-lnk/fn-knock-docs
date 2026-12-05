@@ -3,7 +3,7 @@ lang: ko-KR
 title: "시스템 설정 및 유지 관리"
 sourceLocale: zh-CN
 translationStatus: translated
-translationSourceHash: 8a0195423ae356fd937dcc474e7daf988e05f15d5807e0d6cb61a2f4229f2a60
+translationSourceHash: a9e32be94edc1f79231ab2a235865c5a5dabc656ed7bce330303fc865b2e08b1
 ---
 
 # 시스템 설정 및 유지 관리
@@ -66,6 +66,10 @@ fnOS 기기의 앱 이름이 `Knock Lite`라면 표의 완전한 FPK가 아니�
 - `전체 시간`은 현지화된 전체 날짜와 시간을 직접 표시하며, 마우스를 올리거나 누르면 상대 시간을 보충합니다.
 
 선택은 인스턴스 설정에 저장되어 관리 화면 전체에 적용됩니다. 서버 시간대, 시스템 시계, 로그 원본 타임스탬프 또는 프로토콜 매핑 예약 규칙은 변경하지 않습니다. 예약 작업을 조사할 때는 서버 시간과 시간대를 기준으로 합니다.
+
+## 관리 패널 iframe 삽입
+
+`시스템 설정 → 기능`에서 관리 패널 직접 주소의 iframe 삽입은 기본적으로 차단됩니다. 신뢰할 수 있는 페이지에 삽입하려면 삽입을 허용하고 상위 페이지를 새로 고치세요. 이 설정은 관리 패널에만 적용됩니다. 브라우저가 계속 차단한다면 앞단 프록시가 추가하는 `X-Frame-Options` 또는 CSP `frame-ancestors` 제한을 확인하세요.
 
 ## fnOS 콘솔 애플리케이션 바
 

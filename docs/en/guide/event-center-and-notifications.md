@@ -3,7 +3,7 @@ lang: en-US
 title: "Event Center and Notifications"
 sourceLocale: zh-CN
 translationStatus: translated
-translationSourceHash: e40d3fa102d24d926e5b93d61c01e0bf373173945955dadb84e6f58df9516c20
+translationSourceHash: ff73b1e7935e3d47c6eeb4ccb3167e570b880fcbc6fd8531bb846ae5ec42bdd8
 ---
 
 <!-- i18n-source-locale: zh-CN; locale routes and page title are maintained independently. -->
@@ -60,6 +60,8 @@ Panel-sync failure and recovery and remote-device SSH shutdown are also recorded
 ## Core Service Status and Diagnostics
 
 `Event center → Status` refreshes every 5 seconds and reports health for the management service, Go gateway process, gateway data plane, authentication bridge, storage, and configuration synchronization. Process cards also show details such as version, PID, start time, CPU, memory, or Go runtime metrics. Service cards show probe latency and consecutive-failure reasons. `Blocked by dependency` means the component can run but a required upstream component is not ready.
+
+After the management service restarts, the status page and Event Center show an unconfirmed exit if the previous run left no stop record and no exit was observed. A matching record of an unexpected exit is reported as a confirmed failure.
 
 The Status page provides three kinds of troubleshooting material:
 

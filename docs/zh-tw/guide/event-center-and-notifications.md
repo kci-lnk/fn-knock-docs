@@ -3,7 +3,7 @@ lang: zh-TW
 title: "事件中心與通知"
 sourceLocale: zh-CN
 translationStatus: translated
-translationSourceHash: e40d3fa102d24d926e5b93d61c01e0bf373173945955dadb84e6f58df9516c20
+translationSourceHash: ff73b1e7935e3d47c6eeb4ccb3167e570b880fcbc6fd8531bb846ae5ec42bdd8
 ---
 
 <!-- i18n-source-locale: zh-CN; locale routes and page title are maintained independently. -->
@@ -60,6 +60,8 @@ translationSourceHash: e40d3fa102d24d926e5b93d61c01e0bf373173945955dadb84e6f58df
 ## 核心服務狀態與診斷
 
 `事件中心 → 狀態` 每 5 秒更新管理服務、Go 閘道程序、閘道 Data Plane、驗證橋接、儲存與設定同步的健康狀態。程序卡也會顯示版本、PID、啟動時間、CPU、記憶體或 Go Runtime 資訊；服務卡顯示探測延遲與連續失敗原因。`受上游阻擋` 代表目前元件本身可執行，但相依元件尚未就緒。
+
+管理服務重新啟動後，如果上次執行沒有留下停止記錄，也未觀察到實際退出，狀態頁與事件中心會提示退出原因未知。收到相符的異常退出記錄時，才會回報為已確認的故障。
 
 狀態頁面提供三類疑難排解資料：
 

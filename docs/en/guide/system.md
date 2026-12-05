@@ -3,7 +3,7 @@ lang: en-US
 title: "System Settings and Maintenance"
 sourceLocale: zh-CN
 translationStatus: translated
-translationSourceHash: 8a0195423ae356fd937dcc474e7daf988e05f15d5807e0d6cb61a2f4229f2a60
+translationSourceHash: a9e32be94edc1f79231ab2a235865c5a5dabc656ed7bce330303fc865b2e08b1
 ---
 
 <!-- i18n-source-locale: zh-CN; locale routes and page title are maintained independently. -->
@@ -68,6 +68,10 @@ The desktop sidebar can collapse to an icon rail. Its state is saved in the inst
 - `Full time` shows the localized full date and time directly. Hovering or tapping instead provides the relative value.
 
 The selection is stored in instance configuration and applied throughout the admin console. It does not change the server time zone, system clock, original log timestamps, or protocol-mapping schedules. Use server time and time zone when troubleshooting scheduled tasks.
+
+## Embedding the admin panel
+
+Under `System settings → Features`, iframe embedding of the direct admin URL is blocked by default. To embed the panel in a trusted page, allow iframe embedding and reload the containing page. The setting applies only to the admin panel. If the browser still blocks it, check for `X-Frame-Options` or CSP `frame-ancestors` restrictions added by a proxy.
 
 ## fnOS Console Application Bar
 

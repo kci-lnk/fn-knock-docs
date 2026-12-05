@@ -3,7 +3,7 @@ lang: zh-TW
 title: "TLS 憑證與 HTTPS"
 sourceLocale: zh-CN
 translationStatus: translated
-translationSourceHash: 04443aa53cf0fd468db1b2807828c2698532c2b44ef02b17fe563624c34b877a
+translationSourceHash: ac0916b6ee3dc4edb1dc88c8cfb9706e03f5809f20de74eb02fe3cf17eb3c715
 ---
 
 <!-- i18n-source-locale: zh-CN; locale routes and page title are maintained independently. -->
@@ -267,6 +267,8 @@ Server Certificate 有效期限為 20 年。長期有效不代表可以忽略私
 
 非 Windows 平台第一次使用時，請先在 `系統設定 → ACME` 初始化 `acme.sh`，並視需求選擇預設 CA。切換 CA 只會影響後續申請與自動續期，不會立即取代已簽發或部署的憑證。
 
+使用 DNSHE 執行 DNS-01 驗證時，選擇 `DNSHE` 並填入 API 管理中產生的 `DNSHE_API_KEY` 與 `DNSHE_API_SECRET`。非 Windows 的 ACME 申請項目與 Windows 原生版的 DNS-01 憑證頁面都支援此供應商。
+
 每個 ACME 申請項目都會獨立儲存：
 
 - 名稱與一個或多個網域；
@@ -315,7 +317,7 @@ Server Certificate 有效期限為 20 年。長期有效不代表可以忽略私
 
 Windows x86_64 版請在 `SSL / HTTPS → DNS-01 憑證` 中申請憑證。安裝套件已內建憑證 Client，不需要初始化或下載 ACME.sh；此流程固定使用 Let's Encrypt，只接受 DNS-01 驗證，不提供 HTTP-01，也無法切換至其他 Certificate Authority。
 
-請在頁面中選擇支援的 DNS 供應商，並以最低必要權限儲存其 API 憑據。目前支援阿里雲 DNS、Baidu Cloud DNS、Cloudflare、DNSPod、騰訊雲 DNSPod、DuckDNS、Dynu、dynv6、GoDaddy、華為雲 DNS、Porkbun 與西部數碼（West.cn）。Cloudflare 支援 API Token 與 Global API Key 兩種憑據，應優先使用限制於指定 Zone 的 Token。
+請在頁面中選擇支援的 DNS 供應商，並以最低必要權限儲存其 API 憑據。目前支援阿里雲 DNS、Baidu Cloud DNS、Cloudflare、DNSHE、DNSPod、騰訊雲 DNSPod、DuckDNS、Dynu、dynv6、GoDaddy、華為雲 DNS、Porkbun 與西部數碼（West.cn）。Cloudflare 支援 API Token 與 Global API Key 兩種憑據，應優先使用限制於指定 Zone 的 Token。
 
 新申請項目預設啟用自動續期；簽發成功後會進入憑證庫。單一有效憑證模式下，第一次簽發後仍需手動設為目前憑證。Windows 頁面不要求初始化 `acme.sh`，也不提供 CA 切換。
 

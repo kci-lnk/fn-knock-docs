@@ -3,7 +3,7 @@ lang: ko-KR
 title: "TLS 인증서 및 HTTPS"
 sourceLocale: zh-CN
 translationStatus: translated
-translationSourceHash: 04443aa53cf0fd468db1b2807828c2698532c2b44ef02b17fe563624c34b877a
+translationSourceHash: ac0916b6ee3dc4edb1dc88c8cfb9706e03f5809f20de74eb02fe3cf17eb3c715
 ---
 
 # TLS 인증서 및 HTTPS
@@ -265,6 +265,8 @@ Certd에서 발급은 성공했지만 fn-knock이 `첫 푸시 대기 중`이면 
 
 Windows 이외의 플랫폼에서 처음 사용할 때는 먼저 `시스템 설정 → ACME`에서 `acme.sh`를 초기화하고 필요에 따라 기본 CA를 선택합니다. CA를 전환해도 이후 발급 신청과 자동 갱신에만 영향을 주며 이미 발급되거나 배포된 인증서를 즉시 교체하지는 않습니다.
 
+DNSHE로 DNS-01 검증을 하려면 `DNSHE`를 선택하고 API 관리에서 발급한 `DNSHE_API_KEY`와 `DNSHE_API_SECRET`을 입력하세요. Windows 이외 플랫폼의 ACME 신청과 Windows 네이티브 버전의 DNS-01 인증서 페이지에서 모두 지원합니다.
+
 각 ACME 발급 신청은 다음 항목을 독립적으로 저장합니다.
 
 - 이름과 하나 이상의 도메인
@@ -313,7 +315,7 @@ DNS 자격 증명 입력 시 저장된 기본 또는 추가 DDNS 대상을 제�
 
 Windows x86_64 버전에서는 `SSL/HTTPS → DNS-01 인증서`에서 인증서를 신청합니다. 설치 패키지에 인증서 클라이언트가 내장되어 있어 ACME.sh를 초기화하거나 다운로드할 필요가 없습니다. 이 경로는 Let's Encrypt만 사용하고 DNS-01 검증만 허용하며 HTTP-01이나 다른 인증 기관으로 전환하는 기능은 제공하지 않습니다.
 
-페이지에서 지원되는 DNS 제공자를 선택하고 최소 권한의 API 자격 증명을 저장합니다. 현재 Alibaba Cloud DNS, Baidu Cloud DNS, Cloudflare, DNSPod, Tencent Cloud DNSPod, DuckDNS, Dynu, dynv6, GoDaddy, Huawei Cloud DNS Porkbun 및 West.cn을 지원합니다. Cloudflare는 API 토큰과 Global API Key 방식의 자격 증명을 모두 지원하며 특정 Zone으로 제한한 토큰을 우선 사용합니다.
+페이지에서 지원되는 DNS 제공자를 선택하고 최소 권한의 API 자격 증명을 저장합니다. 현재 Alibaba Cloud DNS, Baidu Cloud DNS, Cloudflare, DNSHE, DNSPod, Tencent Cloud DNSPod, DuckDNS, Dynu, dynv6, GoDaddy, Huawei Cloud DNS, Porkbun 및 West.cn을 지원합니다. Cloudflare는 API 토큰과 Global API Key 방식의 자격 증명을 모두 지원하며 특정 Zone으로 제한한 토큰을 우선 사용합니다.
 
 새 발급 신청은 기본적으로 자동 갱신을 활성화하며 발급에 성공하면 인증서 라이브러리에 추가됩니다. 단일 활성 인증서 모드에서는 처음 발급한 뒤에도 현재 인증서로 직접 설정합니다. Windows 페이지에서는 `acme.sh` 초기화가 필요하지 않으며 CA 전환도 제공하지 않습니다.
 

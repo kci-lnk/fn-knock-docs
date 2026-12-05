@@ -257,6 +257,8 @@ Certd 集中向多台 VPS 或 NAS 分发时，应在每台 fn-knock 上分别创
 
 非 Windows 平台首次使用时，先在 `系统设置 → ACME` 初始化 `acme.sh`，并按需选择默认 CA。切换 CA 只影响后续申请和自动续期，不会立即替换已经签发或部署的证书。
 
+使用 DNSHE 执行 DNS-01 验证时，选择 `DNSHE` 并填写 API 管理中生成的 `DNSHE_API_KEY` 和 `DNSHE_API_SECRET`。非 Windows 的 ACME 申请项和 Windows 原生版的 DNS-01 证书页面都支持该服务商。
+
 每个 ACME 申请项独立保存：
 
 - 名称与一个或多个域名；
@@ -305,7 +307,7 @@ Certd 集中向多台 VPS 或 NAS 分发时，应在每台 fn-knock 上分别创
 
 Windows x86_64 版在 `SSL / HTTPS → DNS-01 证书` 中申请证书。安装包内置证书客户端，不需要初始化或下载 ACME.sh；该路径固定使用 Let's Encrypt，只接受 DNS-01 验证，不提供 HTTP-01 或其他证书颁发机构的切换。
 
-需要在页面中选择受支持的 DNS 服务商，并以最小权限保存其 API 凭据。当前支持阿里云 DNS、Baidu Cloud DNS、Cloudflare、DNSPod、腾讯云 DNSPod、DuckDNS、Dynu、dynv6、GoDaddy、华为云 DNS、Porkbun 和西部数码（West.cn）。Cloudflare 支持 API Token 或 Global API Key 两套凭据，应优先使用限定 Zone 的 Token。
+需要在页面中选择受支持的 DNS 服务商，并以最小权限保存其 API 凭据。当前支持阿里云 DNS、Baidu Cloud DNS、Cloudflare、DNSHE、DNSPod、腾讯云 DNSPod、DuckDNS、Dynu、dynv6、GoDaddy、华为云 DNS、Porkbun 和西部数码（West.cn）。Cloudflare 支持 API Token 或 Global API Key 两套凭据，应优先使用限定 Zone 的 Token。
 
 新申请项默认开启自动续期；签发成功会进入证书库。单活动证书模式下，首次签发后仍需手动将它设为当前证书。Windows 页面不要求初始化 `acme.sh`，也不提供 CA 切换。
 

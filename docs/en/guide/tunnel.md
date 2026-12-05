@@ -3,7 +3,7 @@ lang: en-US
 title: "NAT Traversal and Tunnels"
 sourceLocale: zh-CN
 translationStatus: translated
-translationSourceHash: 7fc3b0e85b4b6058b6002b10bdf471041e0448c876edf76849356203de4c60dd
+translationSourceHash: c64415e5367e1d6e6e7558b2baa198a5e05ecdb8838c8b5d7cf5c0ef75d97253
 ---
 
 <!-- i18n-source-locale: zh-CN; locale routes and page title are maintained independently. -->
@@ -48,6 +48,8 @@ https://example.com/alist -> Tunnel -> fn-knock -> Path /alist -> AList
 It preserves legacy URLs, but an application may require prefix stripping, HTML rewriting, or a root-path mode. Do not default new services to path routing merely because they use a tunnel.
 
 ## FRP
+
+The FRP and Cloudflared resource pages in System Settings show the installed version and the latest available version. After installing a resource, check the process status on its tunnel page.
 
 For FRP subdomain mode, also set the authentication service public HTTPS port in the subdomain configuration to the HTTPS port visitors actually use. If frps exposes HTTPS on `8443` and the local gateway listens on `7999`, the public URL is `https://nas.example.com:8443`. Login redirects, OIDC callbacks, and application links use the public HTTPS port, not the local or HTTP port. Use `443` for standard HTTPS. These fields generate external URLs; they do not change frpc forwarding or create port mappings. Verify service links and login return URLs from an external network.
 

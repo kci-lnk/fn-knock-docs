@@ -3,7 +3,7 @@ lang: zh-TW
 title: "系統設定與維護"
 sourceLocale: zh-CN
 translationStatus: translated
-translationSourceHash: 8a0195423ae356fd937dcc474e7daf988e05f15d5807e0d6cb61a2f4229f2a60
+translationSourceHash: a9e32be94edc1f79231ab2a235865c5a5dabc656ed7bce330303fc865b2e08b1
 ---
 
 <!-- i18n-source-locale: zh-CN; locale routes and page title are maintained independently. -->
@@ -68,6 +68,10 @@ translationSourceHash: 8a0195423ae356fd937dcc474e7daf988e05f15d5807e0d6cb61a2f42
 - `完整時間` 直接顯示本地化的完整日期時間；滑鼠停留或點擊時改為補充相對時間。
 
 此設定會儲存至執行個體設定並統一套用於管理介面，不會修改伺服器時區、系統時鐘、Log 原始時間或協定映射定時規則。排查排程工作時仍應以伺服器時間與時區為準。
+
+## 管理後台 iframe 嵌入
+
+在 `系統設定 → 功能` 中，管理後台的直連位址預設禁止 iframe 嵌入。需要在可信網頁嵌入後台時，允許嵌入後重新載入外層頁面。此選項只作用於管理後台。若瀏覽器仍阻擋，檢查前置 Proxy 加上的 `X-Frame-Options` 或 CSP `frame-ancestors` 限制。
 
 ## fnOS 控制台應用程式列
 

@@ -3,7 +3,7 @@ lang: ja-JP
 title: "システム設定とメンテナンス"
 sourceLocale: zh-CN
 translationStatus: translated
-translationSourceHash: 8a0195423ae356fd937dcc474e7daf988e05f15d5807e0d6cb61a2f4229f2a60
+translationSourceHash: a9e32be94edc1f79231ab2a235865c5a5dabc656ed7bce330303fc865b2e08b1
 ---
 
 <!-- i18n-source-locale: zh-CN; locale routes and page title are maintained independently. -->
@@ -68,6 +68,10 @@ fnOS 機器のアプリ名が `Knock Lite` の場合、それはネイティブ�
 - `完全な日時` はローカライズされた日時を直接表示し、マウスを合わせるかタップすると相対時刻を補足します。
 
 選択内容はインスタンス設定に保存され、管理画面全体へ適用されます。サーバーのタイムゾーン、システム時計、ログの元のタイムスタンプ、プロトコルマッピングのスケジュールは変更しません。スケジュール処理の調査では、引き続きサーバーの時刻とタイムゾーンを基準にしてください。
+
+## 管理画面の iframe 埋め込み
+
+`システム設定 → 機能` では、管理画面の直接 URL の iframe 埋め込みは既定で禁止されています。信頼できるページに埋め込む場合は、埋め込みを許可して親ページを再読み込みします。この設定は管理画面だけに適用されます。ブラウザーで引き続きブロックされる場合は、前段のプロキシが追加する `X-Frame-Options` や CSP の `frame-ancestors` を確認してください。
 
 ## fnOS コンソールのアプリバー
 

@@ -3,7 +3,7 @@ lang: en-US
 title: "TLS Certificates and HTTPS"
 sourceLocale: zh-CN
 translationStatus: translated
-translationSourceHash: 04443aa53cf0fd468db1b2807828c2698532c2b44ef02b17fe563624c34b877a
+translationSourceHash: ac0916b6ee3dc4edb1dc88c8cfb9706e03f5809f20de74eb02fe3cf17eb3c715
 ---
 
 <!-- i18n-source-locale: zh-CN; locale routes and page title are maintained independently. -->
@@ -267,6 +267,8 @@ Self-signed certificates fit a controlled LAN, test devices, or an environment w
 
 On non-Windows platforms, first initialize `acme.sh` under `System settings → ACME` and select a default CA if needed. Changing the CA affects only future requests and automatic renewals; it does not immediately replace certificates that are already issued or deployed.
 
+For DNS-01 validation with DNSHE, select `DNSHE` and enter the `DNSHE_API_KEY` and `DNSHE_API_SECRET` from DNSHE API management. Both non-Windows ACME requests and the native Windows DNS-01 certificate page support this provider.
+
 Each ACME request item independently stores:
 
 - A name and one or more domains;
@@ -315,7 +317,7 @@ Disabling output, changing directories, or deleting a certificate or application
 
 The Windows x86_64 edition requests certificates under `SSL / HTTPS → DNS-01 certificate`. Its bundled certificate client requires no ACME.sh initialization or download. This path always uses Let's Encrypt and accepts only DNS-01 validation; it offers neither HTTP-01 nor switching to another certificate authority.
 
-Select a supported DNS provider and store its API credentials with least privilege. Current providers are Alibaba Cloud DNS, Baidu Cloud DNS, Cloudflare, DNSPod, Tencent Cloud DNSPod, DuckDNS, Dynu, dynv6, GoDaddy, Huawei Cloud DNS, Porkbun, and West.cn. Cloudflare supports both API Token and Global API Key credentials; prefer a Token restricted to the required Zone.
+Select a supported DNS provider and store its API credentials with least privilege. Current providers are Alibaba Cloud DNS, Baidu Cloud DNS, Cloudflare, DNSHE, DNSPod, Tencent Cloud DNSPod, DuckDNS, Dynu, dynv6, GoDaddy, Huawei Cloud DNS, Porkbun, and West.cn. Cloudflare supports both API Token and Global API Key credentials; prefer a Token restricted to the required Zone.
 
 Automatic renewal is enabled by default on a new request item, and successful issuance adds the certificate to the library. In Single active certificate mode, you must still set the first issued certificate as current manually. The Windows page does not initialize `acme.sh` or provide CA switching.
 
