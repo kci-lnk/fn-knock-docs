@@ -3,7 +3,7 @@ lang: zh-TW
 title: "TCP / UDP 通訊協定映射"
 sourceLocale: zh-CN
 translationStatus: translated
-translationSourceHash: 32c53e5d5a7fa2a188784b57247c2df20b9fa627b4ad1d8a2fe686457b3d6dea
+translationSourceHash: fe546436bac1a151b40caadbf5eb04b7b915b18757669837b606445ec987be9e
 ---
 
 <!-- i18n-source-locale: zh-CN; locale routes and page title are maintained independently. -->
@@ -106,6 +106,12 @@ SSH、MySQL、Redis 等用戶端不會開啟 fn-knock 登入頁面。啟用 `要
 地區條件會在儲存時編譯成固定 CIDR 集合，不會隨位址庫更新自動改寫；位址庫變更後需要重新儲存政策。範圍過大的 CIDR，或只由否定條件組成的寬泛規則，會要求二次確認。每筆映射最多可儲存 `16` 個規則群組，每組最多 `16` 個條件。
 
 免登入只會跳過 fn-knock 的登入檢查，不會跳過服務識別與嚴格通訊協定驗證，也不能取代 Target 自身的帳號、金鑰或 TLS。關閉映射的 `要求驗證` 時，所有來源原本就能直接連線，已啟用的免登入政策會停用，規則可保留為草稿；之後重新開啟驗證時，請再次核對政策狀態。
+
+## 按規則設定可見性
+
+開啟閘道可見性後，在通訊協定映射編輯視窗展開「可見性」，選擇繼承全域、自訂範圍或關閉。自訂至少填寫一個地區或 CIDR，並沿用閘道對區域網路等來源的豁免。關閉單條規則的可見性會略過其來源範圍檢查，驗證要求仍然有效。
+
+全域開關關閉時，已儲存的規則設定會保留。變更從新的 TCP 連線或 UDP 工作階段開始生效。同時儲存 TCP 和 UDP 時，兩條規則使用相同設定，之後可分別編輯。
 
 ## 全域開放時間
 

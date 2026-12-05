@@ -3,7 +3,7 @@ lang: ko-KR
 title: "웹 터미널"
 sourceLocale: zh-CN
 translationStatus: translated
-translationSourceHash: 9c68d6c4b975d67c3059eda9376a7f62c04df5fc51e53c96e1c4712ab7e3ac34
+translationSourceHash: 41a58c62aee910a4a4bcff2e69e9ac66fe8c6fa10bb3012cd1e355a5c5f81ec1
 ---
 
 <!-- i18n-source-locale: zh-CN; locale routes and page title are maintained independently. -->
@@ -70,6 +70,12 @@ translationSourceHash: 9c68d6c4b975d67c3059eda9376a7f62c04df5fc51e53c96e1c4712ab
 한 세션에는 한 번에 한 브라우저만 입력을 제어합니다. 다른 브라우저는 읽기 전용으로 출력만 보고 필요하면 `제어권 가져오기`를 선택할 수 있습니다.
 
 원격 대상의 편집과 삭제는 모두 해당 대상의 `SSH 대상 편집` 대화 상자에서 시작합니다. 터치 기기에서는 대상 카드를 먼저 눌러 편집 버튼을 표시할 수 있습니다. 삭제 시 먼저 확인을 요구하고, 활성 세션이 있으면 `세션 종료 후 삭제`를 다시 확인합니다. 확인할 때 대상의 수정 상태도 다시 검사하여 다른 관리자가 변경한 오래된 화면에서 잘못 삭제하지 않게 합니다. 성공하면 대상과 암호화된 자격 증명이 제거되며 세션 종료와 삭제는 되돌릴 수 없습니다.
+
+## 파일 관리
+
+연결된 로컬 PTY 또는 원격 SSH 세션에서 파일 패널을 엽니다. 파일 작업에는 로컬 터미널의 실행 사용자 또는 현재 SSH 계정의 권한이 적용됩니다. 원격 대상에는 SFTP가 필요합니다. 셸에는 연결되지만 파일 패널에 오류가 표시되면 SFTP 설정을 확인하세요.
+
+디렉터리 탐색, 파일 업로드·다운로드, 디렉터리 생성, 이름 변경, 복사, 잘라내기, 붙여넣기, 삭제가 가능합니다. 디렉터리나 여러 항목을 선택해 ZIP으로 다운로드할 수 있습니다. 업로드 파일 하나와 ZIP에 넣는 압축 전 파일의 총량은 각각 512 MiB로 제한됩니다. 디렉터리를 삭제하면 안의 파일과 하위 디렉터리도 영구 삭제됩니다.
 
 ## 대상 머신 리소스 확인
 

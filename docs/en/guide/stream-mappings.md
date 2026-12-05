@@ -3,7 +3,7 @@ lang: en-US
 title: "TCP/UDP Stream Proxying"
 sourceLocale: zh-CN
 translationStatus: translated
-translationSourceHash: 32c53e5d5a7fa2a188784b57247c2df20b9fa627b4ad1d8a2fe686457b3d6dea
+translationSourceHash: fe546436bac1a151b40caadbf5eb04b7b915b18757669837b606445ec987be9e
 ---
 
 <!-- i18n-source-locale: zh-CN; locale routes and page title are maintained independently. -->
@@ -106,6 +106,12 @@ For a mapping with `Require auth` enabled, open its actions menu and select `Con
 Region conditions are compiled into a fixed CIDR set when the policy is saved; they are not rewritten automatically when the location database changes. Save the policy again after such an update. A very broad CIDR or a permissive rule made entirely of negative conditions requires a second confirmation. Each mapping can contain up to `16` groups with up to `16` conditions per group.
 
 Login bypass skips only fn-knock's login check. It does not skip service detection or strict protocol validation, and it does not replace the Target's own accounts, keys, or TLS. Turning off `Require auth` already makes the mapping directly reachable from every source, so an enabled bypass policy is disabled while its rules may remain as a draft. Review the policy again if authentication is later re-enabled.
+
+## Per-rule visibility
+
+With gateway visibility enabled, expand Visibility in the protocol mapping editor. Choose to inherit the global policy, set a custom range, or turn visibility off for the rule. A custom range requires at least one region or CIDR and retains the gateway exemptions for LAN and other exempt sources. Turning visibility off skips the source range check for that rule. Authentication requirements still apply.
+
+Turning off the global switch preserves saved rule settings. Changes apply to new TCP connections and UDP sessions. TCP and UDP rules saved together start with the same settings and can be edited separately afterward.
 
 ## Global Open Window
 

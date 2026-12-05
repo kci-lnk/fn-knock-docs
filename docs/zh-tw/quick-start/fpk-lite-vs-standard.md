@@ -3,7 +3,7 @@ lang: zh-TW
 title: "fnOS 應用程式商店 Lite 與官網標準 FPK"
 sourceLocale: zh-CN
 translationStatus: translated
-translationSourceHash: fd7b523773ae27d3f660edcaece204f100343fc0fc1f45c6b900e579a5ca5fa3
+translationSourceHash: eb04239431efdf6a01e63faf57436cfe069e4f990069ad650e71892d9909529a
 ---
 
 <!-- i18n-source-locale: zh-CN; locale routes and page title are maintained independently. -->
@@ -13,6 +13,8 @@ translationSourceHash: fd7b523773ae27d3f660edcaece204f100343fc0fc1f45c6b900e579a
 `敲門 knock Lite` 是 fnOS 應用程式商店提供的原生套件。它不是 Docker 版，也不是限時試用版；Lite 與官網標準 FPK 具備相同的核心閘道和管理能力，但使用獨立的非 Root 套件帳號執行。
 
 兩者的主要差異不是反向 Proxy、驗證或 WAF 能否使用，而是 fn-knock 能否直接修改 fnOS 主機。Lite 遵守非 Root 權限邊界，因此不提供防火牆、系統網路參數或特權連接埠監聽等主機能力；官網標準 FPK 以 Root 執行，可以完成這些系統層級的整合。
+
+官方發布的標準 FPK 與 Lite FPK 均提供使用飛牛開發者憑證簽署的 amd64 與 arm64 安裝套件。手動下載時依裝置架構與套件類型選擇對應檔案。
 
 ## 如何選擇
 

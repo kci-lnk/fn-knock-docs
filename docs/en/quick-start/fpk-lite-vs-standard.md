@@ -3,7 +3,7 @@ lang: en-US
 title: "fnOS App Store Lite vs. the Standard FPK"
 sourceLocale: zh-CN
 translationStatus: translated
-translationSourceHash: fd7b523773ae27d3f660edcaece204f100343fc0fc1f45c6b900e579a5ca5fa3
+translationSourceHash: eb04239431efdf6a01e63faf57436cfe069e4f990069ad650e71892d9909529a
 ---
 
 <!-- i18n-source-locale: zh-CN; locale routes and page title are maintained independently. -->
@@ -13,6 +13,8 @@ translationSourceHash: fd7b523773ae27d3f660edcaece204f100343fc0fc1f45c6b900e579a
 `Knock Lite` is the native fnOS package distributed through the fnOS App Store. It is not the Docker edition or a time-limited trial. Lite provides the same core gateway and management capabilities as the standard FPK from the official website, but it runs under a dedicated non-root package account.
 
 The main difference is not whether reverse proxying, authentication, or WAF is available. It is whether fn-knock can modify the fnOS host directly. Lite stays within a non-root permission boundary, so it does not provide host firewall changes, system network tuning, or privileged-port listeners. The standard FPK runs as root and can provide those host-level integrations.
+
+The standard and Lite FPKs published by fn-knock use a fnOS developer certificate to sign both amd64 and arm64 packages. When downloading manually, choose the file for your device architecture and package edition.
 
 ## Which edition should you choose?
 

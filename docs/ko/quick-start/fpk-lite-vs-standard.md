@@ -3,7 +3,7 @@ lang: ko-KR
 title: "fnOS 앱 스토어 Lite와 표준 FPK 비교"
 sourceLocale: zh-CN
 translationStatus: translated
-translationSourceHash: fd7b523773ae27d3f660edcaece204f100343fc0fc1f45c6b900e579a5ca5fa3
+translationSourceHash: eb04239431efdf6a01e63faf57436cfe069e4f990069ad650e71892d9909529a
 ---
 
 <!-- i18n-source-locale: zh-CN; locale routes and page title are maintained independently. -->
@@ -13,6 +13,8 @@ translationSourceHash: fd7b523773ae27d3f660edcaece204f100343fc0fc1f45c6b900e579a
 `Knock Lite`는 fnOS 앱 스토어에서 제공하는 네이티브 패키지입니다. Docker 버전이나 기간 제한 체험판이 아닙니다. Lite는 공식 웹사이트의 표준 FPK와 동일한 핵심 게이트웨이 및 관리 기능을 제공하지만, 전용 비 root 패키지 계정으로 실행됩니다.
 
 두 버전의 주요 차이는 리버스 프록시, 인증 또는 WAF의 지원 여부가 아니라 fn-knock가 fnOS 호스트를 직접 변경할 수 있는지에 있습니다. Lite는 비 root 권한 경계를 유지하므로 호스트 방화벽 변경, 시스템 네트워크 튜닝, 권한이 필요한 포트 수신 기능을 제공하지 않습니다. 표준 FPK는 root로 실행되며 이러한 호스트 수준 통합 기능을 제공합니다.
+
+공식 표준 FPK와 Lite FPK는 amd64 및 arm64 패키지를 모두 fnOS 개발자 인증서로 서명해 제공합니다. 직접 다운로드할 때는 장치 아키텍처와 패키지 종류에 맞는 파일을 선택하세요.
 
 ## 어떤 버전을 선택해야 하나요?
 

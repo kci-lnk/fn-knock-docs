@@ -3,7 +3,7 @@ lang: en-US
 title: "Web Terminal"
 sourceLocale: zh-CN
 translationStatus: translated
-translationSourceHash: 9c68d6c4b975d67c3059eda9376a7f62c04df5fc51e53c96e1c4712ab7e3ac34
+translationSourceHash: 41a58c62aee910a4a4bcff2e69e9ac66fe8c6fa10bb3012cd1e355a5c5f81ec1
 ---
 
 <!-- i18n-source-locale: zh-CN; locale routes and page title are maintained independently. -->
@@ -62,6 +62,12 @@ Only one browser controls input for a session at a time. Other browsers can watc
 ## Mobile use
 
 Narrow screens provide common control keys, modifiers, navigation keys, and font controls. If the browser cannot read the clipboard, paste manually into the `Send to terminal` dialog. Use a local SSH client for long commands, interactive editing, long-running work, or file transfer.
+
+## File management
+
+Open the Files panel in a connected local PTY or remote SSH session. File operations use the local terminal identity or the current SSH account's permissions. Remote targets require SFTP. If the shell connects but the file panel reports an error, check the target's SFTP configuration.
+
+Browse directories, upload and download files, create directories, rename, copy, cut, paste, and delete entries. Select a directory or multiple entries to download them as a ZIP. Each upload and the total uncompressed file content per ZIP are each limited to 512 MiB. Deleting a directory permanently deletes its files and subdirectories.
 
 ## View target resources
 

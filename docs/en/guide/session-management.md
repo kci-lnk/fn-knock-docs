@@ -3,7 +3,7 @@ lang: en-US
 title: "Sessions, Source-IP Authorization, and IP Changes"
 sourceLocale: zh-CN
 translationStatus: translated
-translationSourceHash: bf6d275de8705dfc67e3407c9d399fd6829448f1fe94de6c57ac364b549db3d6
+translationSourceHash: b0ae3b1f8cb40e4919fc694d9846c4b31000a0310d69c5b744a09053ba9921a1
 ---
 
 <!-- i18n-source-locale: zh-CN; locale routes and page title are maintained independently. -->
@@ -27,7 +27,16 @@ An expired or nonexistent session Cookie is cleared on a later request, and the 
 
 ## Session Lifetimes and IP Authorization
 
-Under `System settings → Sessions`, configure regular sign-in, `Remember me`, and post-login IP authorization separately. Regular and Remember-me lifetimes must both be at least 60 seconds, and Remember me cannot be shorter than the regular lifetime. Their units can be seconds, minutes, hours, days, weeks, months, or years; one month is calculated as 30 days. A custom IP authorization must also last at least 60 seconds but offers only seconds, minutes, and hours, while the IP mobility retention window offers only minutes and hours. Lifetimes and authorization modes affect only new sessions subsequently created by TOTP or Passkey; they do not retroactively rewrite issued Cookies, server-side sessions, or post-login IP authorizations.
+Under `System settings → Sessions`, open the session renewal settings to set lifetimes for regular sign-in and `Remember me`. Sliding renewal is the default. Eligible requests to protected services extend the idle deadline, while the maximum lifetime starts at sign-in. When either deadline passes, sign in again.
+
+| Sign-in option | Default idle lifetime | Default maximum lifetime |
+| --- | --- | --- |
+| Regular sign-in | 24 hours | 7 days |
+| Remember me | 30 days | 365 days |
+
+Each sliding lifetime can range from 60 seconds to 5 years. The maximum must be at least as long as the corresponding idle lifetime. With fixed expiration, the session expires after a single duration measured from sign-in, and Remember me must last at least as long as regular sign-in. Changes apply to new sign-ins. Existing sessions retain their policy and durations.
+
+Configure post-login IP authorization separately on the Sessions page. Custom IP authorizations last at least 60 seconds and use seconds, minutes, or hours. The IP mobility window uses minutes or hours.
 
 | Post-login IP authorization | Behavior |
 | --- | --- |

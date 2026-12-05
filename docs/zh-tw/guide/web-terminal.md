@@ -3,7 +3,7 @@ lang: zh-TW
 title: "Web 終端機"
 sourceLocale: zh-CN
 translationStatus: translated
-translationSourceHash: 9c68d6c4b975d67c3059eda9376a7f62c04df5fc51e53c96e1c4712ab7e3ac34
+translationSourceHash: 41a58c62aee910a4a4bcff2e69e9ac66fe8c6fa10bb3012cd1e355a5c5f81ec1
 ---
 
 <!-- i18n-source-locale: zh-CN; locale routes and page title are maintained independently. -->
@@ -76,6 +76,12 @@ Shell 會依可執行檔依序選擇 `zsh`、目前帳號的 Shell、`bash`、`a
 同一工作階段一次只有一個瀏覽器能輸入。其他瀏覽器可唯讀查看，並在需要時選擇 `接管控制`；接管後，原控制端不能繼續輸入。
 
 編輯或刪除遠端目標都從該目標的 `編輯 SSH 目標` 對話框進入；觸控裝置可先點按目標卡片，顯示編輯按鈕。刪除會先要求確認；若目標仍有作用中的工作階段，頁面還會顯示第二次「結束工作階段並刪除」確認。確認時，系統會再次核對目標修訂狀態，避免頁面過期後誤刪已由其他管理員修改的設定。成功後會移除目標與加密憑據；結束工作階段與刪除都無法復原。
+
+## 檔案管理
+
+連線至本機 PTY 或遠端 SSH 工作階段後，開啟「檔案」面板。檔案操作使用本機終端的執行身分或目前 SSH 帳號的權限。遠端目標須啟用 SFTP。若 Shell 可連線但檔案面板報錯，請檢查目標的 SFTP 設定。
+
+可瀏覽目錄、上傳或下載檔案、新建目錄、重新命名、複製、剪下、貼上與刪除。選取目錄或多個項目可打包下載 ZIP。單一上傳檔案及每次打包的原始檔案總量各以 512 MiB 為上限。刪除目錄時，其中的檔案與子目錄也會永久刪除。
 
 ## 查看目標機器資源
 
